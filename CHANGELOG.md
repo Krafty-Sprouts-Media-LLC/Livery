@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 - 17/12/2026
+
+- Asks for Teme 1.23 or later. 0.1.0 said 1.20, but the search suggestions, the light and dark switch and the share button it uses arrived in 1.23.
+
 ## 0.1.0 - 17/12/2026
 
 The first version.

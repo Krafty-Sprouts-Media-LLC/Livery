@@ -1,0 +1,8 @@
+{
+    "name": "krafty-sprouts/livery",
+    "description": "Livery, a magazine theme for Teme where every story wears its own paint",
+    "type": "teme-theme",
+    "license": "MIT",
+    "authors": [{ "name": "Krafty Sprouts Media, LLC", "homepage": "https://kraftysprouts.com" }],
+    "require": { "php": "^8.4" }
+}

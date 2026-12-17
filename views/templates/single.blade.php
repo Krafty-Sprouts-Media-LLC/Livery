@@ -1,0 +1,156 @@
+{{--
+    An article. Its title sits on the paint beside its picture, and the paint carries on down the page as the stripe,
+    which holds the article's parts; the text is one column beside it.
+
+    Two things are read from the writing itself, so a writer marks nothing. A list: the headings a writer numbered
+    1, 2, 3, or, when the title gives a count, the first that many. And a labelled note, such as "Key Insight:".
+    A site may overrule the first with a select field on the type whose handle is "layout" and whose choice reads
+    List or Article.
+--}}
+@extends('theme::layouts.base')
+
+@section('main')
+    @php
+        $heads = array_values(array_filter($page->headings, fn (array $h): bool => $h['level'] === 2));
+        $bare = fn (string $words): string => (string) preg_replace('/^\s*(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '', $words);
+        $chosen = mb_strtolower(trim((string) ($page->field('layout')?->text ?? '')));
+        $items = [];
+
+        if (($themeSettings['number_lists'] ?? true) && $chosen !== 'article') {
+            $numbered = [];
+            foreach ($heads as $i => $head) {
+                if (preg_match('/^\s*(\d{1,2})[.)]\s/', $head['text'], $m) === 1 && (int) $m[1] === count($numbered) + 1) {
+                    $numbered[] = $i;
+                }
+            }
+            preg_match_all('/(?<![\d,.$€£-])\d{1,2}(?![\d,.%-])/', $page->title, $m);
+            $count = array_values(array_filter(array_map('intval', $m[0]), fn (int $n): bool => $n > 2))[0] ?? 0;
+            $items = match (true) {
+                $count > 0 && count($numbered) >= $count => array_slice($numbered, 0, $count),
+                count($numbered) > 2 => $numbered,
+                $count > 0 && count($heads) >= $count => range(0, $count - 1),
+                $chosen === 'list' => array_keys(array_filter($heads, fn (array $h): bool => preg_match('/^(frequently asked|faqs?\b|conclusion|final (thoughts|verdict)|the bottom line|in summary)/i', $bare($h['text'])) !== 1)),
+                default => [],
+            };
+        }
+
+        $order = array_flip($items);
+        $places = [];
+        $parts = [['id' => 'story', 'name' => __('Opening')]];
+        $jumps = [];
+        foreach ($heads as $i => $head) {
+            $name = $items === [] ? $head['text'] : $bare($head['text']);
+            $number = isset($order[$i]) ? $order[$i] + 1 : null;
+            $places[$head['id']] = [$number, $name];
+            $parts[] = ['id' => $head['id'], 'name' => ($number !== null ? $number.'. ' : '').$name];
+            if ($number !== null) {
+                $jumps[] = [$head['id'], $number, $name];
+            }
+        }
+
+        $body = preg_replace('~<p[^>]*><strong>((?:Key (?:Insight|Point|Takeaway|Fact)|Pro Tip|Quick Tip|Important Note|Common Mistake|Warning|Note)s?):?</strong>:?\s*(.*?)</p>~si', '<div class="aside-note"><strong>$1</strong><p>$2</p></div>', $page->bodyHtml) ?? $page->bodyHtml;
+        if ($items !== []) {
+            $strip = fn (string $html): string => (string) preg_replace('/^(\s*(?:<[^>]+>\s*)*)(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '$1', $html);
+            $body = preg_replace_callback('~<h([23])\b([^>]*)>(.*?)</h\1>~s', function (array $h) use ($places, $strip): string {
+                $id = preg_match('/\bid="([^"]*)"/', $h[2], $m) === 1 ? html_entity_decode($m[1]) : '';
+                $number = $h[1] === '2' ? ($places[$id][0] ?? null) : null;
+                $words = $strip($h[3]);
+
+                return $number === null
+                    ? "<h{$h[1]}{$h[2]}>{$words}</h{$h[1]}>"
+                    : "<h2{$h[2]} data-no=\"{$number}\"><b class=\"no\">{$number}<span class=\"sr-only\">.</span></b><span>{$words}</span></h2>";
+            }, $body) ?? $body;
+        }
+        $opening = '';
+        if (count($jumps) > 2 && preg_match('~<h2\b~', $body, $m, PREG_OFFSET_CAPTURE) === 1) {
+            $opening = substr($body, 0, $m[0][1]);
+            $body = substr($body, $m[0][1]);
+        }
+        $striped = ($themeSettings['show_parts'] ?? true) && count($heads) > 2;
+        $pictured = $page->lead !== null && $page->leadIsFeatured;
+    @endphp
+    <article class="post coat" style="@include('theme::partials.paint', ['kicker' => $page->kicker])">
+        @php(ob_start())
+        @if ($pictured)<x-teme::image :id="$page->lead->id" context="feature" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@endif
+        @php($picture = trim((string) ob_get_clean()))
+        @php($ratio = preg_match('/\bwidth="(\d+)"/', $picture, $w) === 1 && preg_match('/\bheight="(\d+)"/', $picture, $h) === 1 && (int) $h[1] > 0 ? round($w[1] / $h[1], 3) : 1.5)
+        <header class="hood{{ $picture === '' ? ' bare' : '' }}" style="--ratio:{{ $ratio }}">
+            <div class="panel">
+                @if ($page->kicker !== null)
+                    <p class="crumb"><a href="{{ $page->kicker->url }}">{{ $page->kicker->name }}</a></p>
+                @endif
+                <x-teme::around-title where="before" />
+                <h{{ $isFront ? 2 : 1 }} data-title @include('theme::partials.cut', ['title' => $page->title])>{{ $page->title }}</h{{ $isFront ? 2 : 1 }}>
+                <x-teme::around-title where="after" />
+                @if (($page->standfirst ?? '') !== '')
+                    <p class="standfirst">{{ $page->standfirst }}</p>
+                @endif
+                <div class="byline">
+                    <p>
+                        @foreach ($page->authors as $author)@if (! $loop->first){{ $loop->last ? ' '.__('and').' ' : ', ' }}@endif @if ($author->url !== '')<a href="{{ $author->url }}" rel="author">{{ $author->name }}</a>@else<b>{{ $author->name }}</b>@endif @endforeach
+                        <span class="sub"><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>, {{ trans_choice(':count minute read', $page->readingMinutes, ['count' => $page->readingMinutes]) }}@if ($page->updatedText !== null && $page->updated !== null)<br>{{ __('Updated') }} <time datetime="{{ $page->updated->format(DATE_ATOM) }}">{{ $page->updatedText }}</time>@endif</span>
+                    </p>
+                    <div class="acts">
+                        @if ($page->comments !== null && ($page->comments->open || $page->comments->count > 0))
+                            <a href="#comments"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11H10.500L6 20.500v-4H4z"/></svg><span>{{ $page->comments->count === 0 ? __('Comment') : trans_choice(':count comment|:count comments', $page->comments->count, ['count' => $page->comments->count]) }}</span></a>
+                        @endif
+                        <x-teme::share title="{{ $page->title }}" />
+                    </div>
+                </div>
+            </div>
+            @if ($picture !== '')
+                <figure>{!! $picture !!}</figure>
+            @endif
+        </header>
+        <div class="body{{ $striped ? '' : ' plain' }}">
+            @if ($striped)
+                <nav class="stripe" aria-label="{{ __('In this story') }}">
+                    <div class="parts">
+                        @include('theme::partials.parts', ['parts' => $parts])
+                        @if ($page->kicker !== null)
+                            <a class="back" href="{{ $page->kicker->url }}">{{ __('More in :topic', ['topic' => $page->kicker->name]) }}</a>
+                        @endif
+                    </div>
+                </nav>
+                <details class="now">
+                    <summary><span data-now>{{ __('In this story') }}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
+                    <nav aria-label="{{ __('In this story') }}">@include('theme::partials.parts', ['parts' => $parts])</nav>
+                </details>
+            @endif
+            <div class="road">
+                @if ($pictured && (($page->lead->caption ?? '') !== '' || ($page->lead->credit ?? '') !== ''))
+                    <p class="caption">{{ trim(($page->lead->caption ?? '').' '.($page->lead->credit ?? '')) }}</p>
+                @endif
+                @include('theme::partials.field-list', ['fields' => $page->shownFields('before')])
+                <div class="text" id="story">
+                    @if (count($jumps) > 2)
+                        {!! $opening !!}
+                        <nav class="jump-list" aria-labelledby="jump-h">
+                            <p id="jump-h">{{ __('The :count, at a glance', ['count' => count($jumps)]) }}</p>
+                            <ol>@foreach ($jumps as [$id, $number, $name])<li><a href="#{{ $id }}"><b>{{ $number }}</b><span>{{ $name }}</span></a></li>@endforeach</ol>
+                        </nav>
+                    @endif
+                    {!! $body !!}
+                </div>
+                @include('theme::partials.field-list', ['fields' => $page->shownFields('after')])
+                @if ($page->tags !== [])
+                    <ul class="topics tags" aria-label="{{ __('Tags') }}">@foreach ($page->tags as $tag)<li><a href="{{ $tag->url }}" rel="tag">{{ $tag->name }}</a></li>@endforeach</ul>
+                @endif
+                @if ($themeSettings['show_author_box'] ?? true)
+                    @include('theme::partials.author-box', ['authors' => $page->authors])
+                @endif
+                <x-teme::region name="after-content" />
+                @include('theme::partials.comments', ['comments' => $page->comments])
+            </div>
+        </div>
+    </article>
+    @if (($themeSettings['show_related'] ?? true) && $page->related !== [])
+        <section class="next" aria-label="{{ __('Read next') }}">
+            <div class="wall">
+                @foreach ($page->related as $entry)
+                    @include('theme::partials.tile', ['item' => $entry['item'], 'shape' => count($page->related) === 1 ? 'side' : 'stack', 'span' => match (count($page->related)) { 1 => 'w12 h2', 2 => 'w6 h2', default => 'w4 h2' }, 'label' => $entry['reason']])
+                @endforeach
+            </div>
+        </section>
+    @endif
+@endsection

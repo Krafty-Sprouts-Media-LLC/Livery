@@ -1,0 +1,82 @@
+{
+    "manifest": 1,
+    "code": "livery",
+    "name": "Livery",
+    "version": "0.1.0",
+    "description": "A magazine theme where every story wears its own paint: an edge-to-edge front page, and articles whose colour runs down the page as their contents list.",
+    "author": "Krafty Sprouts Media, LLC",
+    "author_url": "https://kraftysprouts.com",
+    "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/Livery",
+    "license": "MIT",
+    "requires": { "teme": ">=1.20.0 <2.0" },
+    "title_separator": "|",
+    "per_page": 16,
+    "layout": { "content": 800, "wide": 1060, "full": null },
+    "images": {
+        "content": "(min-width: 52rem) 800px, 100vw",
+        "wide": "(min-width: 70rem) 1060px, 100vw",
+        "feature": "(min-width: 52rem) 59vw, 100vw",
+        "lead": "(min-width: 52rem) 50vw, 100vw",
+        "card": "(min-width: 66rem) 34vw, (min-width: 52rem) 50vw, 100vw",
+        "thumb": "(min-width: 52rem) 190px, 112px",
+        "logo": "(min-width: 40rem) 240px, 160px"
+    },
+    "fonts": [
+        { "family": "Anybody", "file": "fonts/anybody-latin.woff2", "weight": "100 900", "style": "normal", "preload": true, "face": false },
+        { "family": "Stix", "file": "fonts/stix-two-text-latin.woff2", "weight": "400 700", "style": "normal", "preload": false, "face": false }
+    ],
+    "tokens": {
+        "base": "#ffffff",
+        "contrast": "#10131a",
+        "muted": "#565c69",
+        "rule": "#cdd2dc",
+        "accent": "#10131a",
+        "on-accent": "#ffffff",
+        "font-body": "Stix, Georgia, serif",
+        "font-heading": "Anybody, Arial Black, sans-serif",
+        "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "tokens_dark": {
+        "base": "#14171e",
+        "contrast": "#eceef3",
+        "muted": "#a9afbc",
+        "rule": "#3b414d",
+        "accent": "#eceef3",
+        "on-accent": "#14171e"
+    },
+    "navigations": {
+        "primary": "Header",
+        "footer": "Footer columns",
+        "social": "Follow icons"
+    },
+    "regions": {
+        "front-page": { "label": "Front page, under the wall", "max": 8 },
+        "after-content": { "label": "After the article", "max": 5 },
+        "footer": { "label": "Footer, such as a newsletter", "max": 3 }
+    },
+    "settings": [
+        { "key": "color_scheme", "type": "select", "label": "Colour scheme", "fieldset": "site", "options": { "auto": "Let the reader choose", "light": "Light", "dark": "Dark" }, "default": "auto" },
+        { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark.", "fieldset": "site", "default": false },
+        { "key": "paint_topic_1", "type": "term", "taxonomy": "category", "label": "Category 1", "description": "A category with a paint of its own covers the categories under it too. Every other category gets one by itself, always the same.", "group": "Paint", "fieldset": "site", "default": "" },
+        { "key": "paint_1", "type": "select", "label": "Its paint", "group": "Paint", "fieldset": "site", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "oxblood" },
+        { "key": "paint_topic_2", "type": "term", "taxonomy": "category", "label": "Category 2", "group": "Paint", "fieldset": "site", "default": "" },
+        { "key": "paint_2", "type": "select", "label": "Its paint", "group": "Paint", "fieldset": "site", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "navy" },
+        { "key": "paint_topic_3", "type": "term", "taxonomy": "category", "label": "Category 3", "group": "Paint", "fieldset": "site", "default": "" },
+        { "key": "paint_3", "type": "select", "label": "Its paint", "group": "Paint", "fieldset": "site", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "teal" },
+        { "key": "paint_topic_4", "type": "term", "taxonomy": "category", "label": "Category 4", "group": "Paint", "fieldset": "site", "default": "" },
+        { "key": "paint_4", "type": "select", "label": "Its paint", "group": "Paint", "fieldset": "site", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "orange" },
+        { "key": "paint_topic_5", "type": "term", "taxonomy": "category", "label": "Category 5", "group": "Paint", "fieldset": "site", "default": "" },
+        { "key": "paint_5", "type": "select", "label": "Its paint", "group": "Paint", "fieldset": "site", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "sky" },
+        { "key": "show_parts", "type": "boolean", "label": "Show the contents list beside articles", "description": "Left out by itself when an article has fewer than three headings.", "fieldset": "content", "default": true },
+        { "key": "number_lists", "type": "boolean", "label": "Number the items of list articles", "description": "Found from the title and the headings, as in “10 Cars Worth Collecting”.", "fieldset": "content", "default": true },
+        { "key": "show_author_box", "type": "boolean", "label": "Show the author box", "fieldset": "content", "default": true },
+        { "key": "show_related", "type": "boolean", "label": "Show related posts", "fieldset": "content", "default": true }
+    ],
+    "assets": {
+        "manifest": "public/build/manifest.json",
+        "entries": ["assets/css/theme.css", "assets/js/theme.js"]
+    },
+    "composers": [],
+    "cards": { "replaces": [] },
+    "speculation": true
+}

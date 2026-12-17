@@ -4,7 +4,7 @@
         <div class="foot-region"><x-teme::region name="footer" /></div>
     @endregionHasContent
     <div class="foot-main">
-        <div class="columns"><x-teme::navigation slot="footer" :label="__('Footer')" /></div>
+        @include('theme::partials.columns', ['label' => __('Footer')])
         @include('theme::partials.follow')
     </div>
     <p class="foot-end"><span>© {{ $site->year }} {{ $site->name }}</span>@if ($site->feedUrl !== '') <a href="{{ $site->feedUrl }}">{{ __('RSS feed') }}</a>@endif</p>

@@ -13,7 +13,7 @@ A magazine theme for [Teme](https://github.com/temecms/teme). A livery is the pa
 2. Choose it under **Themes**.
 3. Under **Content › Navigation**, give its three places a menu:
    - **Header**: your sections.
-   - **Footer columns**: a menu whose headings make the columns, such as About and The small print. Small screens show it in the Menu too.
+   - **Footer columns**: one menu for the whole footer. Add a **heading**, such as About or The small print, and put links under it: each heading starts a column. Links under no heading share a column of their own. Small screens show it in the Menu too.
    - **Follow icons**: links to your social pages and your feed. Each is drawn as its icon.
 4. Under **Settings › Design**, give your main categories a paint, under *Paint*. Any other category gets one by itself, and always the same one.
 

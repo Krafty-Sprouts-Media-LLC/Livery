@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 - 17/12/2026
+
+- The footer columns are always open. Teme folds a menu's headings when a page loads, so before this readers saw the headings alone until they pressed one.
+- Links in the footer menu that sit under no heading share a column of their own.
+- A heading opened in the header stays open until it is pressed again.
+
 ## 0.1.1 - 17/12/2026
 
 - Asks for Teme 1.23 or later. 0.1.0 said 1.20, but the search suggestions, the light and dark switch and the share button it uses arrived in 1.23.

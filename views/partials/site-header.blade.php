@@ -15,7 +15,7 @@
         <summary>{{ __('Menu') }}</summary>
         <div class="all-body">
             <div class="all-main"><x-teme::navigation slot="primary" :label="__('Sections')" /></div>
-            <div class="columns"><x-teme::navigation slot="footer" :label="__('More pages')" /></div>
+            @include('theme::partials.columns', ['label' => __('More pages')])
             @include('theme::partials.follow')
             <x-teme::scheme-switch />
         </div>

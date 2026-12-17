@@ -2,6 +2,8 @@
 
 A magazine theme for [Teme](https://github.com/temecms/teme). A livery is the paint scheme a car, a plane or a train wears; here every story wears a paint of its own.
 
+It was designed for [Ingenuary](https://ingenuary.com/), a magazine about vehicles, tech, science and machinery, by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site can use it.
+
 - **The front page** is one edge-to-edge wall: the lead, the pinned posts, then the newest.
 - **An article** opens with its title on the paint and its picture beside it. The paint runs on down the page as the contents list, which follows the reader.
 - **Titles** are cut to fit: short ones are set wide, long ones close up before they shrink.

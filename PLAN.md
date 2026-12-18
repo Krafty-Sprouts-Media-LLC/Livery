@@ -46,7 +46,10 @@ The places work with any network, whichever approves the site (ad.plus or Ezoic 
 1. **A demo of the places, in new files** (`Demo/ingeuary/ingenuary-livery-ads/`), Livery with every place filled by a labelled box of its real size, on phones and computers. Nothing is built in the theme until the owner has seen it and chosen.
 2. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement". The demo changes with it, so the two stay the same.
 
-Places to put in that demo: under the top bar on every page; after a whole row of stories on the front page and the category pages; a tall ad in the contents column beside an article on computers, which needs the column at least 300px wide; after the article; above the footer; and a sticky bar at the foot of phones, unless the network brings its own.
+The demo is `Demo/ingeuary/ingenuary-livery-ads.html`. The owner's decisions so far:
+
+- **Front page: only under the bar (A) and above the footer (G).** Ads inside the wall, between its rows or as a tile, felt forced, and are out (18/12/2026).
+- Still to decide: between rows on category pages (B), inside the article (D, Ad Placr's), beside the article (E), after the article (F), and the bar stuck to the foot of phones (H).
 
 ### 0.3.0: the groundwork
 

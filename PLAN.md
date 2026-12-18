@@ -25,7 +25,7 @@ Last updated: 18/12/2026.
 | Issue | What | What Livery does meanwhile |
 |---|---|---|
 | [teme#1215](https://github.com/temecms/teme/issues/1215) | A template can't know a picture's main colour | Paints each story by its category |
-| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title | Nothing yet; #2 makes such a story readable |
+| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title. The same article also went out untitled on a WordPress site, so the title was lost before it reached either | Nothing yet; #2 makes such a story readable |
 | [teme#1218](https://github.com/temecms/teme/issues/1218) | A theme in a folder can't load its own PHP helpers | Does that work in Blade, in `single.blade.php`, `wall.blade.php` and `paint.blade.php` |
 
 ## What comes next, in order
@@ -45,6 +45,7 @@ Nothing a reader sees changes. This makes Livery safe to keep changing.
 - `FINDINGS.md`: each Teme gap Livery met, its issue, and what Livery does until it is fixed. It starts with the three above.
 - Tests with Teme's testing kit (`teme/testing`), in `tests/`: the theme check passes; each kind of page draws with one `<h1>`; a list article gets its numbers and jump list; an article with fewer than three headings has no contents list; the footer columns are open; a story with no picture or no title still reads. They run on a development copy of Teme, never on balafama, whose database a test run would empty.
 - The browser checks from the first versions, kept in `tests/browser/` so anyone can run them.
+- **Parity with the demo.** The demo (`Demo/ingeuary/ingenuary-livery.html`) is the design the owner approved, so the theme must match it wherever nobody chose otherwise. A check opens the same kinds of page in both, at phone, tablet and computer widths, and compares the measured font sizes, line heights, weights, widths, spacing and colours of the same parts: the bar, the tiles, the article's title, intro, byline, text, headings, notes and tables, the contents list, comments and the footer. Every difference is either fixed or listed under *Deliberate differences* below, with the reason and the owner's yes.
 
 ### 0.3.0: setting up on ingenuary.com, and what that shows
 
@@ -69,6 +70,17 @@ The tiles the demo had and 0.1 left out, each as a card an editor places in the 
 - **Gadgets:** the starting grid and the device pages need device records. Those come from rebuilding the IDB plugin for Teme, which is its own project. Livery then draws its records.
 - **Teme's directory:** listing Livery so any Teme site can find it under Add theme. Needs icon and screenshots, and passing the directory's checks.
 
+## Deliberate differences from the demo
+
+Only changes the owner asked for, or agreed to, belong here. Anything else that differs is a bug.
+
+| What | Demo | Theme | Why |
+|---|---|---|---|
+| Colours | Mixed from each photo | From the category, until teme#1215 | Teme can't give a template a picture's colour yet |
+| Gadgets section and starting grid | Shown | Not yet | Needs IDB rebuilt for Teme |
+| Big number, quick answer and diagram tiles | On the wall | Not yet | Planned for 0.5.0 |
+| Article text on phones | 19px | 19px today; 20px from 0.1.3 | The owner asked for 20px (#1); the demo should get it too |
+
 ## How we work
 
 The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook in `balafama/docs/guides/developers/`. In short:
@@ -89,7 +101,8 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 4. Check it:
    - `php artisan teme:theme:check livery` in `balafama/` passes, within the size budgets;
    - the tests pass, once 0.2.0 has them;
-   - read the changed pages on a phone and a computer, light and dark, with real content.
+   - read the changed pages on a phone and a computer, light and dark, with real content;
+   - the parity check finds no difference that isn't listed under *Deliberate differences*. A change the owner asks for goes in the theme and the demo together, or into that list.
 5. Raise `version` in `teme-theme.json`, add its `CHANGELOG.md` heading, and update this file.
 6. Commit here, with a Conventional Commits message.
 7. Ask the owner. On their yes: push, tag `vX.Y.Z`, publish the GitHub release, and check that it installs from the repository.

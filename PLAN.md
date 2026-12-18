@@ -23,6 +23,7 @@ Last updated: 18/12/2026.
 | [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.1.3 |
 | [#5](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/5) | The footer should be three menus, each with its own heading, as in the demo, not one menu whose headings make columns | 0.1.3 |
 | [#6](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/6) | Add the Krafty Sprouts Media line above the bar, with the light and dark switch on it, as in the demo | 0.1.3 |
+| [#7](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/7) | Remove the reading time from tiles and articles, in the theme and the demo | Later |
 
 ### In Teme, which Livery waits for or works around
 

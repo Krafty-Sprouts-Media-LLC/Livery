@@ -65,6 +65,7 @@ Nothing a reader sees changes. This makes Livery safe to keep changing.
 - `AGENTS.md` and `CLAUDE.md`: what Livery is, the rules below, how to build, check and release it.
 - `FINDINGS.md`: each Teme gap Livery met, its issue, and what Livery does until it is fixed. It starts with the three above.
 - **Checks on balafama:** balafama is where every workshop theme and plugin is tried, with its real content, menus and plugins. The browser checks from the first versions go in `tests/browser/`, so anyone can run them against balafama.
+- **A GitHub workflow** (`.github/workflows/`): on every push it runs `node build.mjs`, fails when the built files differ from those committed, and checks the stylesheet and script against Teme's budgets (15 KB and 20 KB compressed); on a version tag it checks that `teme-theme.json`, `CHANGELOG.md` and the tag name the same version, and makes the GitHub release from that version's changelog heading. Teme's full theme check and the visual checks still run on balafama.
 - **No Pest test suite.** Teme's testing kit empties the database it runs on, so it can never run on balafama; it would need a second copy of Teme, which this workshop doesn't keep.
 - **Parity with the demo.** The demo (`Demo/ingeuary/ingenuary-livery.html`) is the design the owner approved, so the theme must match it wherever nobody chose otherwise. A check opens the same kinds of page in both, at phone, tablet and computer widths, and compares the measured font sizes, line heights, weights, widths, spacing and colours of the same parts: the bar, the tiles, the article's title, intro, byline, text, headings, notes and tables, the contents list, comments and the footer. Every difference is either fixed or listed under *Deliberate differences* below, with the reason and the owner's yes.
 
@@ -120,7 +121,7 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 4. **A bug in Livery goes on this repository's issues** before it is fixed, so each fix has a record.
 5. **Every change but documentation is a new version**, with its heading in `CHANGELOG.md`, dated dd/MM/yyyy.
 6. **Never run tests on balafama.** Never run `migrate:fresh`, `db:wipe` or the like there.
-7. **No release without the owner's yes.** Pushing and tagging are public.
+7. **Push freely, release only on the owner's yes** (the owner's standing rule, 18/12/2026). Ordinary commits, such as notes, the plan and unreleased work, are pushed to GitHub without asking. A release, which is a tag and a GitHub release, waits for the owner's yes, because a tag is what a site installs.
 
 ## How a version is made
 
@@ -134,7 +135,7 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
    - the parity check finds no difference that isn't listed under *Deliberate differences*. A change the owner asks for goes in the theme and the demo together, or into that list.
 5. Raise `version` in `teme-theme.json`, add its `CHANGELOG.md` heading, and update this file.
 6. Commit here, with a Conventional Commits message.
-7. Ask the owner. On their yes: push, tag `vX.Y.Z`, publish the GitHub release, and check that it installs from the repository.
+7. Push the commits. Then ask the owner. On their yes: tag `vX.Y.Z`, publish the GitHub release, and check that it installs from the repository.
 8. On ingenuary.com: Themes, then Livery's ⋯ menu, then **Update…**, with the version left empty.
 
 ## Menus on ingenuary.com

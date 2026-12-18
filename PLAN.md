@@ -50,7 +50,7 @@ The places work with any network, whichever approves the site (ad.plus or Ezoic 
 1. **A demo of the places, in new files** (`Demo/ingeuary/ingenuary-livery-ads/`), Livery with every place filled by a labelled box of its real size, on phones and computers. Nothing is built in the theme until the owner has seen it and chosen.
 2. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement" in small upright letters beside it. The demo changes with it, so the two stay the same.
 
-The demo is `Demo/ingeuary/ingenuary-livery-ads.html`. The owner's decisions so far:
+The ad places now live in the main demo, `Demo/ingeuary/ingenuary-livery.html`: the chosen ones are on, the others are under Try it out, ticked off. (`ingenuary-livery-ads.html` was where they were first tried.) The owner's decisions so far:
 
 - **The word "Advertisement" is small and stands upright beside each ad,** not above it, so it adds no height (18/12/2026).
 - **The top ad (A) sits above the bar, not under it,** on every page. It scrolls away and the bar stays at the top. Under the bar, the menus' dropdowns would cover it (18/12/2026).
@@ -91,6 +91,19 @@ The tiles the demo had and 0.1 left out, each as a card an editor places in the 
 
 - **Gadgets:** the starting grid and the device pages need device records. Those come from rebuilding the IDB plugin for Teme, which is its own project. Livery then draws its records.
 - **Teme's directory:** listing Livery so any Teme site can find it under Add theme. Needs icon and screenshots, and passing the directory's checks.
+
+## Other languages
+
+Ingenuary is planned to be published in more languages. Teme handles the languages themselves: each page's language and direction, the links between versions, and a language switcher an editor adds to any menu, which Livery's menus draw with nothing more.
+
+What Livery has to do:
+
+- **Fonts.** Anybody, the titles' face, covers Latin-script languages and Vietnamese. STIX Two Text, the reading face, also covers Greek and Cyrillic. Livery ships only their Latin and Latin Extended files today, so Vietnamese, and the dotted letters of Yoruba and Igbo (ẹ, ọ), fall back to another face. Adding the Vietnamese files fixes that. No subset covers Arabic, Hebrew, Devanagari, Chinese, Japanese or Korean: those need a face of their own for each script, chosen by the page's language, and the title-fitting (`--wd`), which works by stretching Anybody, does nothing for them.
+- **Right-to-left.** Arabic or Hebrew would need a pass over the stylesheet: its seams lean one way, the list numbers hang to the left, and some rules use left and right rather than start and end.
+- **Words.** Every word Livery writes goes through Teme's translator; each language needs a `lang/xx.json` in the theme.
+- **The demo** gets a page in each new script, to be checked like any other.
+
+This becomes a version of its own once the owner names the languages.
 
 ## Logo and favicon
 

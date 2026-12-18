@@ -22,6 +22,7 @@ Last updated: 18/12/2026.
 | [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.1.3 |
 | [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.1.3 |
 | [#5](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/5) | The footer should be three menus, each with its own heading, as in the demo, not one menu whose headings make columns | 0.1.3 |
+| [#6](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/6) | Add the Krafty Sprouts Media line above the bar, with the light and dark switch on it, as in the demo | 0.1.3 |
 
 ### In Teme, which Livery waits for or works around
 
@@ -93,6 +94,10 @@ The tiles the demo had and 0.1 left out, each as a card an editor places in the 
 
 - **Gadgets:** the starting grid and the device pages need device records. Those come from rebuilding the IDB plugin for Teme, which is its own project. Livery then draws its records.
 - **Teme's directory:** listing Livery so any Teme site can find it under Add theme. Needs icon and screenshots, and passing the directory's checks.
+
+## The Krafty Sprouts Media line
+
+Chosen 18/12/2026 from a separate demo (`Demo/ingeuary/ingenuary-livery-network.html`) and moved into the main demo. A thin line on top of the bar: "A Krafty Sprouts Media publication", opening the list of sister sites, and the light and dark switch on its other side. The sister sites stay in the footer too, by the owner's choice. Planned for the theme as #6.
 
 ## Other languages
 

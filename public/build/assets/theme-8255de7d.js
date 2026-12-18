@@ -53,7 +53,18 @@ el.style.viewTransitionName = '';
 });
 tile.style.viewTransitionName = 'hood';
 });
-const folds = $$('.bar details');
+addEventListener('click', (e) => {
+const group = e.target.closest('[data-teme-scheme]')?.parentElement;
+if (group)
+$$('[data-teme-scheme]', group)
+.find((button) => button.offsetParent)
+?.focus();
+});
+document.querySelector('.all')?.addEventListener('toggle', (e) => {
+const bar = e.target.closest('.bar');
+bar.style.setProperty('--sheet-top', `${Math.max(0, bar.getBoundingClientRect().bottom)}px`);
+});
+const folds = $$('.bar details, .network details');
 addEventListener('keydown', (e) => {
 if (e.key === 'Escape')
 folds.forEach((d) => {

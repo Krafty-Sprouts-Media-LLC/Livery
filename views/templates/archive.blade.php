@@ -15,6 +15,16 @@
         @if (($page->subject?->links ?? []) !== [])
             <ul class="topics">@foreach ($page->subject->links as $link)<li><a href="{{ $link->url }}" rel="me noopener">{{ $link->label }}</a></li>@endforeach</ul>
         @endif
+        {{-- A category's subcategories, or the way back up from one of them. --}}
+        @php($up = $page->subject?->parent)
+        @php($under = $page->subject?->children ?? [])
+        @if ($up !== null || $under !== [])
+            <nav class="topics" aria-label="{{ __('Topics') }}">
+                @if ($up !== null)<a href="{{ $up->url }}">{{ __('All :name', ['name' => $up->name]) }}</a>@endif
+                @if ($under !== [])<a href="{{ $page->subject->url }}" aria-current="page">{{ $up === null ? __('All') : $page->subject->title }}</a>@endif
+                @foreach ($under as $topic)<a href="{{ $topic->url }}">{{ $topic->name }}</a>@endforeach
+            </nav>
+        @endif
     </header>
     @if ($page->items === [])
         <div class="band"><p>{{ __('Nothing here yet.') }}</p></div>

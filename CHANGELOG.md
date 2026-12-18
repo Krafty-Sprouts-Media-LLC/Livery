@@ -1,8 +1,28 @@
 # Changelog
 
-## Not released yet
+## 0.2.0 - not released yet
 
+**Menus to choose again:** the Footer columns place is gone. Its one menu is now three, one for each column, under Content › Navigation.
+
+Added:
+
+- A line above the bar saying who publishes the site, which opens the list of its sister sites. The publisher's name is a setting and the sites are a menu.
+- Three footer menus, each with its own heading, set under Settings › Design. A column of more than five links runs in two.
+- A category's subcategories as buttons under its name, and the way back up from a subcategory.
 - The Ingenuary mark as the default favicon: two bars leaning at the theme's own angle, white and orange. A site icon chosen under Settings › Design still wins. The logo and icon files are in `public/brand`.
+
+Changed:
+
+- One Light or Dark button, on the line above the bar, in place of Light, Dark and System. Until a reader presses it, the site follows their device.
+- The comment form: shorter labels with their help inside them, and the name, email address and website on one line where there is room.
+- Article text is 20px on phones, up from 19px, and about 22px on wide screens.
+
+Fixed:
+
+- On phones, the titles of medium length on tiles were smaller than the rest.
+- A standing page's text lines up with its title instead of sitting in the middle.
+- The "at a glance" box on list articles has room above it, and its lettering matches the titles.
+- "Go to the home page" on the "not found" page was lettered in the reading face.
 
 ## 0.1.2 - 17/12/2026
 

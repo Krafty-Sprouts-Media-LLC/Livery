@@ -13,11 +13,12 @@ It was designed for [Ingenuary](https://ingenuary.com/), a magazine about vehicl
 
 1. Add the folder to `TEME_THEME_PATHS`, or install the package, then check it: `php artisan teme:theme:check livery`.
 2. Choose it under **Themes**.
-3. Under **Content › Navigation**, give its three places a menu:
+3. Under **Content › Navigation**, give its places a menu. Each is optional:
    - **Header**: your sections.
-   - **Footer columns**: one menu for the whole footer. Add a **heading**, such as About or The small print, and put links under it: each heading starts a column. Links under no heading share a column of their own. Small screens show it in the Menu too.
+   - **Network line, above the bar**: your sister sites. To add a few words about a site, put them after a bar in its label, as in `Inquiral | Films, shows and games`.
+   - **Footer column 1, 2 and 3**: a menu for each column. Small screens show them in the Menu too.
    - **Follow icons**: links to your social pages and your feed. Each is drawn as its icon.
-4. Under **Settings › Design**, give your main categories a paint, under *Paint*. Any other category gets one by itself, and always the same one.
+4. Under **Settings › Design**, give your main categories a paint, under *Paint*. Any other category gets one by itself, and always the same one. The publisher's name on the line above the bar and the three footer headings are there too.
 
 Regions, under **Content › Regions**: *Front page, under the wall*; *After the article*; and *Footer, such as a newsletter*.
 

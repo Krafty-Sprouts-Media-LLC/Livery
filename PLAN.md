@@ -7,7 +7,7 @@ Last updated: 18/12/2026.
 ## Where it stands
 
 - **Live on ingenuary.com:** version 0.1.2, the newest release, installed from this repository.
-- **Not set up there yet:** no menus are chosen for Header, Footer columns or Follow icons, and no category has a paint of its own.
+- **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 - **Not yet in place:** places made for display ads; the notes that tell the next person or agent how to work on Livery (`AGENTS.md`, `CLAUDE.md`), a list of Teme's gaps (`FINDINGS.md`), and tests anyone can run.
 - **How it was checked so far:** Teme's theme check, and scripts run on one computer against balafama's content: readability, overflow, clipped words, tap sizes, menus, the contents list, phones, dark mode and running with no script. Those scripts are not in this repository, so nobody else can run them again.
 
@@ -17,37 +17,41 @@ Last updated: 18/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#1](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/1) | Article text is 19px on phones; try 20px | 0.1.3 |
-| [#2](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/2) | A story with no title shows as a blank tile | 0.1.3 |
-| [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.1.3 |
-| [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.1.3 |
-| [#5](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/5) | The footer should be three menus, each with its own heading, as in the demo, not one menu whose headings make columns | 0.1.3 |
-| [#6](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/6) | Add the Krafty Sprouts Media line above the bar, with the light and dark switch on it, as in the demo | 0.1.3 |
+| [#1](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/1) | Article text is 19px on phones; try 20px | 0.2.0 |
+| [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.2.0 |
+| [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.2.0 |
+| [#5](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/5) | The footer should be three menus, each with its own heading, as in the demo, not one menu whose headings make columns | 0.2.0 |
+| [#6](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/6) | Add the Krafty Sprouts Media line above the bar, with the light and dark switch on it, as in the demo | 0.2.0 |
 | [#7](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/7) | Remove the reading time from tiles and articles, in the theme and the demo | Later |
+| [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
+| [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
 ### In Teme, which Livery waits for or works around
 
 | Issue | What | What Livery does meanwhile |
 |---|---|---|
 | [teme#1215](https://github.com/temecms/teme/issues/1215) | A template can't know a picture's main colour | Paints each story by its category |
-| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title. The same article also went out untitled on a WordPress site, so the title was lost before it reached either; lowered to later | Nothing yet; #2 makes such a story readable |
+| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title. The same article also went out untitled on a WordPress site, so the title was lost before it reached either; lowered to later | Nothing: a title is Teme's to require, so #2 was closed (the owner's call, 18/12/2026) |
 | [teme#1218](https://github.com/temecms/teme/issues/1218) | A theme in a folder can't load its own PHP helpers | Does that work in Blade, in `single.blade.php`, `wall.blade.php` and `paint.blade.php` |
+
+A menu link also has no field for a short description, which the list of sister sites shows. Livery reads it from the label, after a bar.
 
 ## What comes next, in order
 
 Each step is one version. A step starts only when the one before it is released, unless this file says otherwise.
 
-### 0.1.3: matching the demo
+### 0.2.0: matching the demo (built, waiting for the owner's yes to release)
+
+It was planned as 0.1.3. It adds features and replaces the Footer columns place, so it is 0.2.0, and each later version moved up by one (18/12/2026).
 
 - #1: article text at 20px on phones, about 22px on wide screens, in the demo too.
-- #2: a story with no title gets readable words in its tile, its heading and its line in lists, and never an empty link.
 - #6, which also settles #3: the Krafty Sprouts Media line above the bar, with the light and dark switch on it as one button.
 - #4: the comment form drawn as the demo draws it, and the Website field, the remember box and the privacy line added to the demo.
 - #5: three footer menus, each with its own heading.
 - The Ingenuary mark as the default favicon, already in the repository.
-- **A parity pass, before 0.1.3 is released:** #3 and #4 were found by the owner, one page at a time. Before releasing, compare every kind of page in the theme with the demo by eye, at phone and computer widths, and file each difference. The automated parity check follows at 0.3.0.
+- **The parity pass (done 18/12/2026):** about 45 parts measured in the theme and the demo at three widths, and eight kinds of page compared side by side on a phone and a computer. Fixed with it: the subcategory buttons, where a page's text sits, the "at a glance" box, medium tile titles on phones, and the "not found" button. What is left is #8 and #9.
 
-### 0.2.0: places for display ads
+### 0.3.0: places for display ads
 
 Ingenuary will earn from display ads, and Livery was designed without them. Ad Placr places ads only inside an article's text, by paragraph or heading; everything outside the text is the theme's to give or the ad network's to take. The demo drew a few grey boxes, but nobody planned where an ad network's ads go.
 
@@ -65,7 +69,7 @@ The ad places now live in the main demo, `Demo/ingeuary/ingenuary-livery.html`: 
 - **Tiles that stand in for a story are the kind of place that fits.** Two more are in the demo to try: a tile on category pages (C), and a tile beside *Read next* at the end of an article (I).
 - Still to decide: the tiles on category pages and beside Read next (C there, I), the band after the lead story on category pages (B), inside the article (D, Ad Placr's), after the article (F), and the bar stuck to the foot of phones (H).
 
-### 0.3.0: the groundwork
+### 0.4.0: the groundwork
 
 Nothing a reader sees changes. This makes Livery safe to keep changing.
 
@@ -76,17 +80,17 @@ Nothing a reader sees changes. This makes Livery safe to keep changing.
 - **No Pest test suite.** Teme's testing kit empties the database it runs on, so it can never run on balafama; it would need a second copy of Teme, which this workshop doesn't keep.
 - **Parity with the demo.** The demo (`Demo/ingeuary/ingenuary-livery.html`) is the design the owner approved, so the theme must match it wherever nobody chose otherwise. A check opens the same kinds of page in both, at phone, tablet and computer widths, and compares the measured font sizes, line heights, weights, widths, spacing and colours of the same parts: the bar, the tiles, the article's title, intro, byline, text, headings, notes and tables, the contents list, comments and the footer. Every difference is either fixed or listed under *Deliberate differences* below, with the reason and the owner's yes.
 
-### 0.4.0: setting up on ingenuary.com, and what that shows
+### 0.5.0: setting up on ingenuary.com, and what that shows
 
-- Choose the three menus and the category paints on ingenuary.com, from the README's steps.
+- Choose the menus and the category paints on ingenuary.com, from the README's steps.
 - Read the site on a phone and a computer, light and dark, and file what is wrong.
 - Fix what that finds.
 
-### 0.5.0: photo colours
+### 0.6.0: photo colours
 
-When Teme gives a template a picture's colour (teme#1215), mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know. Until then this step waits, and 0.6.0 may go first.
+When Teme gives a template a picture's colour (teme#1215), mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know. Until then this step waits, and 0.7.0 may go first.
 
-### 0.6.0: the front page's extra tiles
+### 0.7.0: the front page's extra tiles
 
 The tiles the demo had and 0.1 left out, each as a card an editor places in the *Front page, under the wall* region:
 
@@ -101,7 +105,7 @@ The tiles the demo had and 0.1 left out, each as a card an editor places in the 
 
 ## The Krafty Sprouts Media line
 
-Chosen 18/12/2026 from a separate demo (`Demo/ingeuary/ingenuary-livery-network.html`) and moved into the main demo. A thin line on top of the bar: "A Krafty Sprouts Media publication", opening the list of sister sites, and the light and dark switch on its other side. The sister sites stay in the footer too, by the owner's choice. Planned for the theme as #6.
+Chosen 18/12/2026 from a separate demo (`Demo/ingeuary/ingenuary-livery-network.html`) and moved into the main demo. A thin line on top of the bar: "A Krafty Sprouts Media publication", opening the list of sister sites, and the light and dark switch on its other side. The sister sites stay in the footer too, by the owner's choice. In the theme from 0.2.0 (#6).
 
 ## Other languages
 
@@ -134,8 +138,9 @@ Only changes the owner asked for, or agreed to, belong here. Anything else that 
 |---|---|---|---|
 | Colours | Mixed from each photo | From the category, until teme#1215 | Teme can't give a template a picture's colour yet |
 | Gadgets section and starting grid | Shown | Not yet | Needs IDB rebuilt for Teme |
-| Big number, quick answer and diagram tiles | On the wall | Not yet | Planned for 0.6.0 |
-| Article text on phones | 19px | 19px today; 20px from 0.1.3 | The owner asked for 20px (#1); the demo should get it too |
+| Big number, quick answer and diagram tiles | On the wall | Not yet | Planned for 0.7.0 |
+| A few words about each sister site | Always shown | Only when added after a bar in the link's label | Teme's menu links have no description |
+| The comment form's website field and privacy line | Always shown | As the site's comment settings say | They are Teme's settings |
 
 ## How we work
 
@@ -156,7 +161,7 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 3. Run `node build.mjs`.
 4. Check it:
    - `php artisan teme:theme:check livery` in `balafama/` passes, within the size budgets;
-   - the browser checks pass on balafama, once 0.3.0 has them;
+   - the browser checks pass on balafama, once 0.4.0 has them;
    - read the changed pages on a phone and a computer, light and dark, with real content;
    - the parity check finds no difference that isn't listed under *Deliberate differences*. A change the owner asks for goes in the theme and the demo together, or into that list.
 5. Raise `version` in `teme-theme.json`, add its `CHANGELOG.md` heading, and update this file.
@@ -166,10 +171,10 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 
 ## Menus on ingenuary.com
 
-A menu and the categories are separate things. Categories decide where an article lives and its address; a menu is a list of links the owner builds under Content › Navigation. Livery draws whatever menu is chosen for each of its three places, and never changes a category or an article. What goes in the menus is the owner's choice; this is a starting point.
+A menu and the categories are separate things. Categories decide where an article lives and its address; a menu is a list of links the owner builds under Content › Navigation. Livery draws whatever menu is chosen for each of its places, and never changes a category or an article. What goes in the menus is the owner's choice; this is a starting point.
 
 - **Header:** the top-level categories, Vehicles, Tech and Science, each with its subcategories under it, and Latest. Ingenuary's categories today: Vehicles (Aircraft, Bikes, Cars, Trains, Trucks, Watercraft); Tech (AI & Machine Learning, Apps & Software, Gadgets, Mobile, Social Media, Tools & Machinery); Science (Energy, Space); and Features.
-- **Footer:** three menus, one per column, once #5 is done: *About* with About, Our writers, Contact and Advertise; *The small print* with Editorial policy, Affiliate disclosure, Privacy and Terms of use; *More from Krafty Sprouts Media* with the sister sites. Each page has to exist first.
+- **Footer:** three menus, one per column, from 0.2.0: *About* with About, Our writers, Contact and Advertise; *The small print* with Editorial policy, Affiliate disclosure, Privacy and Terms of use; *More from Krafty Sprouts Media* with the sister sites. Each page has to exist first.
 - **Follow icons:** the site's social pages and its feed.
 
 ## Gadgets and the device database

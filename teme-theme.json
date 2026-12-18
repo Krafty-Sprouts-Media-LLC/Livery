@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "livery",
     "name": "Livery",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "description": "A magazine theme where every story wears its own paint: an edge-to-edge front page, and articles whose colour runs down the page as their contents list.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -47,7 +47,10 @@
     },
     "navigations": {
         "primary": "Header",
-        "footer": "Footer columns",
+        "network": "Network line, above the bar",
+        "footer-1": "Footer column 1",
+        "footer-2": "Footer column 2",
+        "footer-3": "Footer column 3",
         "social": "Follow icons"
     },
     "regions": {
@@ -58,6 +61,10 @@
     "settings": [
         { "key": "color_scheme", "type": "select", "label": "Colour scheme", "fieldset": "site", "options": { "auto": "Let the reader choose", "light": "Light", "dark": "Dark" }, "default": "auto" },
         { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark.", "fieldset": "site", "default": false },
+        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown above the bar as “A … publication”. The sites it opens are the menu in the Network line place. Leave it empty to show only the light and dark switch there.", "group": "Network line", "fieldset": "site", "default": "Krafty Sprouts Media" },
+        { "key": "footer_heading_1", "type": "text", "label": "Column 1 heading", "group": "Footer", "fieldset": "site", "default": "About" },
+        { "key": "footer_heading_2", "type": "text", "label": "Column 2 heading", "group": "Footer", "fieldset": "site", "default": "The small print" },
+        { "key": "footer_heading_3", "type": "text", "label": "Column 3 heading", "group": "Footer", "fieldset": "site", "default": "More from Krafty Sprouts Media" },
         { "key": "paint_topic_1", "type": "term", "taxonomy": "category", "label": "Category 1", "description": "A category with a paint of its own covers the categories under it too. Every other category gets one by itself, always the same.", "group": "Paint", "fieldset": "site", "default": "" },
         { "key": "paint_1", "type": "select", "label": "Its paint", "group": "Paint", "fieldset": "site", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "oxblood" },
         { "key": "paint_topic_2", "type": "term", "taxonomy": "category", "label": "Category 2", "group": "Paint", "fieldset": "site", "default": "" },
@@ -79,5 +86,6 @@
     },
     "composers": [],
     "cards": { "replaces": [] },
+    "overrides": { "comment-form": { "contract": 1 } },
     "speculation": true
 }

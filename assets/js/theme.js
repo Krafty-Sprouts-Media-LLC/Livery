@@ -59,8 +59,23 @@ addEventListener('click', (e) => {
     tile.style.viewTransitionName = 'hood';
 });
 
-// Escape and a click elsewhere fold the menu and the search.
-const folds = $$('.bar details');
+// The switch shows one button at a time, so the focus moves to the one that takes its place.
+addEventListener('click', (e) => {
+    const group = e.target.closest('[data-teme-scheme]')?.parentElement;
+    if (group)
+        $$('[data-teme-scheme]', group)
+            .find((button) => button.offsetParent)
+            ?.focus();
+});
+
+// The small-screen menu hangs from the bar and fills what is left of the screen under it.
+document.querySelector('.all')?.addEventListener('toggle', (e) => {
+    const bar = e.target.closest('.bar');
+    bar.style.setProperty('--sheet-top', `${Math.max(0, bar.getBoundingClientRect().bottom)}px`);
+});
+
+// Escape and a click elsewhere fold the menu, the search and the list of sister sites.
+const folds = $$('.bar details, .network details');
 addEventListener('keydown', (e) => {
     if (e.key === 'Escape')
         folds.forEach((d) => {

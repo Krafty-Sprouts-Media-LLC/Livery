@@ -48,7 +48,8 @@ The places work with any network, whichever approves the site (ad.plus or Ezoic 
 
 The demo is `Demo/ingeuary/ingenuary-livery-ads.html`. The owner's decisions so far:
 
-- **Front page: under the bar (A), one tile in the wall in place of a story (C), and above the footer (G).** A full-width band between rows of tiles (B) felt forced there, and is out (18/12/2026).
+- **The top ad (A) sits above the bar, not under it,** on every page. It scrolls away and the bar stays at the top. Under the bar, the menus' dropdowns would cover it (18/12/2026).
+- **Front page: the top ad (A), one tile in the wall in place of a story (C), and above the footer (G).** A full-width band between rows of tiles (B) felt forced there, and is out (18/12/2026).
 - **Tiles that stand in for a story are the kind of place that fits.** Two more are in the demo to try: a tile on category pages (C), and a tile beside *Read next* at the end of an article (I).
 - Still to decide: those two tiles, the band after the lead story on category pages (B), inside the article (D, Ad Placr's), beside the article (E), after the article (F), and the bar stuck to the foot of phones (H).
 

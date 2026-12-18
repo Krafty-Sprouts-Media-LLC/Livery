@@ -87,6 +87,14 @@ The tiles the demo had and 0.1 left out, each as a card an editor places in the 
 - **Gadgets:** the starting grid and the device pages need device records. Those come from rebuilding the IDB plugin for Teme, which is its own project. Livery then draws its records.
 - **Teme's directory:** listing Livery so any Teme site can find it under Add theme. Needs icon and screenshots, and passing the directory's checks.
 
+## Logo and favicon
+
+Adopted 18/12/2026, from the Livery demo: two bars, white and orange (#ff7a2f), on near-black (#10131a), beside the name in Anybody, wide and heavy. The bars were redrawn to lean at the theme's own angle, 11 degrees; the demo's leaned at 17.
+
+- `public/brand/` in the theme: `icon.svg`, the theme's default favicon (`site_icon`), and the icon and logo files as PNG.
+- `Demo/ingeuary/ingenuary-brand/`, with its own `index.html` to view them: the same files, profile pictures, and covers for X, Facebook, LinkedIn and YouTube. The covers' backgrounds were made with fal; the mark and name on them are drawn exactly, never generated.
+- Livery draws the name as text in the bar. A logo picture is only for places outside the site.
+
 ## Deliberate differences from the demo
 
 Only changes the owner asked for, or agreed to, belong here. Anything else that differs is a bug.

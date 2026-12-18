@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- The Ingenuary mark as the default favicon: two bars leaning at the theme's own angle, white and orange. A site icon chosen under Settings › Design still wins. The logo and icon files are in `public/brand`.
+
 ## 0.1.2 - 17/12/2026
 
 - The footer columns are always open. Teme folds a menu's headings when a page loads, so before this readers saw the headings alone until they pressed one.

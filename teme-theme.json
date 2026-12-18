@@ -9,6 +9,7 @@
     "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/Livery",
     "license": "MIT",
     "requires": { "teme": ">=1.23.0 <2.0" },
+    "site_icon": "brand/icon.svg",
     "title_separator": "|",
     "per_page": 16,
     "layout": { "content": 800, "wide": 1060, "full": null },

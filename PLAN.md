@@ -104,7 +104,9 @@ What Livery has to do:
 - **Words.** Every word Livery writes goes through Teme's translator; each language needs a `lang/xx.json` in the theme.
 - **The demo** gets a page in each new script, to be checked like any other.
 
-This becomes a version of its own once the owner names the languages.
+**The languages, chosen by the owner (18/12/2026):** Spanish, German, Brazilian Portuguese, Italian and French. All five use the Latin script, so Livery's fonts cover them as they are; none needs right-to-left. The research behind the choice is `Demo/ingeuary/reports/Languages for Ingenuary.md`. The suggestion was to add them one or two at a time, Spanish and German first, so every translation is checked before it goes live.
+
+What this means for Livery when the first one starts: a `lang/xx.json` for each of the five; the language switcher in a menu; a check of each kind of page in the longest of them, German and French, whose text runs 15 to 35% longer than English, so buttons, the bar and the tiles must still fit; and a page of each language in the demo.
 
 ## Logo and favicon
 

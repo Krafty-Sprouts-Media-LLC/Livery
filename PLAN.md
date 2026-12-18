@@ -44,10 +44,11 @@ Ingenuary will earn from display ads, and Livery was designed without them. Ad P
 The places work with any network, whichever approves the site (ad.plus or Ezoic are the likely ones): standard ad sizes, each place a region that takes a network's code or a plugin's card, and nothing in the theme tied to one network. A network that places its own ads simply leaves the empty regions alone.
 
 1. **A demo of the places, in new files** (`Demo/ingeuary/ingenuary-livery-ads/`), Livery with every place filled by a labelled box of its real size, on phones and computers. Nothing is built in the theme until the owner has seen it and chosen.
-2. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement". The demo changes with it, so the two stay the same.
+2. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement" in small upright letters beside it. The demo changes with it, so the two stay the same.
 
 The demo is `Demo/ingeuary/ingenuary-livery-ads.html`. The owner's decisions so far:
 
+- **The word "Advertisement" is small and stands upright beside each ad,** not above it, so it adds no height (18/12/2026).
 - **The top ad (A) sits above the bar, not under it,** on every page. It scrolls away and the bar stays at the top. Under the bar, the menus' dropdowns would cover it (18/12/2026).
 - **Front page: the top ad (A), one tile in the wall in place of a story (C), and above the footer (G).** A full-width band between rows of tiles (B) felt forced there, and is out (18/12/2026).
 - **Tiles that stand in for a story are the kind of place that fits.** Two more are in the demo to try: a tile on category pages (C), and a tile beside *Read next* at the end of an article (I).

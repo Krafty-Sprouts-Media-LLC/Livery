@@ -6,7 +6,7 @@ Last updated: 18/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.1.2, the newest release, installed from this repository.
+- **Live on ingenuary.com:** version 0.1.2, installed from this repository. 0.2.0 is released and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 - **Not yet in place:** places made for display ads; the notes that tell the next person or agent how to work on Livery (`AGENTS.md`, `CLAUDE.md`), a list of Teme's gaps (`FINDINGS.md`), and tests anyone can run.
 - **How it was checked so far:** Teme's theme check, and scripts run on one computer against balafama's content: readability, overflow, clipped words, tap sizes, menus, the contents list, phones, dark mode and running with no script. Those scripts are not in this repository, so nobody else can run them again.
@@ -17,11 +17,6 @@ Last updated: 18/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#1](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/1) | Article text is 19px on phones; try 20px | 0.2.0 |
-| [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.2.0 |
-| [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.2.0 |
-| [#5](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/5) | The footer should be three menus, each with its own heading, as in the demo, not one menu whose headings make columns | 0.2.0 |
-| [#6](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/6) | Add the Krafty Sprouts Media line above the bar, with the light and dark switch on it, as in the demo | 0.2.0 |
 | [#7](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/7) | Remove the reading time from tiles and articles, in the theme and the demo | Later |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
@@ -40,7 +35,7 @@ A menu link also has no field for a short description, which the list of sister 
 
 Each step is one version. A step starts only when the one before it is released, unless this file says otherwise.
 
-### 0.2.0: matching the demo (built, waiting for the owner's yes to release)
+### 0.2.0: matching the demo (released 18/12/2026)
 
 It was planned as 0.1.3. It adds features and replaces the Footer columns place, so it is 0.2.0, and each later version moved up by one (18/12/2026).
 

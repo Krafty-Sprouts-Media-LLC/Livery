@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - not released yet
+## 0.2.0 - 18/12/2026
 
 **Menus to choose again:** the Footer columns place is gone. Its one menu is now three, one for each column, under Content › Navigation.
 

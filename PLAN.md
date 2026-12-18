@@ -21,6 +21,7 @@ Last updated: 18/12/2026.
 | [#2](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/2) | A story with no title shows as a blank tile | 0.1.3 |
 | [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.1.3 |
 | [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.1.3 |
+| [#5](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/5) | The footer should be three menus, each with its own heading, as in the demo, not one menu whose headings make columns | 0.1.3 |
 
 ### In Teme, which Livery waits for or works around
 
@@ -159,7 +160,7 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 A menu and the categories are separate things. Categories decide where an article lives and its address; a menu is a list of links the owner builds under Content › Navigation. Livery draws whatever menu is chosen for each of its three places, and never changes a category or an article. What goes in the menus is the owner's choice; this is a starting point.
 
 - **Header:** the top-level categories, Vehicles, Tech and Science, each with its subcategories under it, and Latest. Ingenuary's categories today: Vehicles (Aircraft, Bikes, Cars, Trains, Trucks, Watercraft); Tech (AI & Machine Learning, Apps & Software, Gadgets, Mobile, Social Media, Tools & Machinery); Science (Energy, Space); and Features.
-- **Footer columns:** a heading *About* with About, Our writers, Contact and Advertise; a heading *The small print* with Editorial policy, Affiliate disclosure, Privacy and Terms of use; a heading *More from Krafty Sprouts Media* with the sister sites. Each page has to exist first.
+- **Footer:** three menus, one per column, once #5 is done: *About* with About, Our writers, Contact and Advertise; *The small print* with Editorial policy, Affiliate disclosure, Privacy and Terms of use; *More from Krafty Sprouts Media* with the sister sites. Each page has to exist first.
 - **Follow icons:** the site's social pages and its feed.
 
 ## Gadgets and the device database

@@ -41,9 +41,10 @@ Each step is one version. A step starts only when the one before it is released,
 
 Ingenuary will earn from display ads, and Livery was designed without them. Ad Placr places ads only inside an article's text, by paragraph or heading; everything outside the text is the theme's to give or the ad network's to take. The demo drew a few grey boxes, but nobody planned where an ad network's ads go.
 
-1. **The owner names the ad network,** and whether it places its own ads, as Ezoic can, or fills places the site leaves.
-2. **A demo of the places, in new files** (`Demo/ingeuary/ingenuary-livery-ads/`), Livery with every place filled by a labelled box of its real size, on phones and computers. Nothing is built in the theme until the owner has seen it and chosen.
-3. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement". The demo changes with it, so the two stay the same.
+The places work with any network, whichever approves the site (ad.plus or Ezoic are the likely ones): standard ad sizes, each place a region that takes a network's code or a plugin's card, and nothing in the theme tied to one network. A network that places its own ads simply leaves the empty regions alone.
+
+1. **A demo of the places, in new files** (`Demo/ingeuary/ingenuary-livery-ads/`), Livery with every place filled by a labelled box of its real size, on phones and computers. Nothing is built in the theme until the owner has seen it and chosen.
+2. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement". The demo changes with it, so the two stay the same.
 
 Places to put in that demo: under the top bar on every page; after a whole row of stories on the front page and the category pages; a tall ad in the contents column beside an article on computers, which needs the column at least 300px wide; after the article; above the footer; and a sticky bar at the foot of phones, unless the network brings its own.
 
@@ -129,7 +130,3 @@ A menu and the categories are separate things. Categories decide where an articl
 ## Gadgets and the device database
 
 In the demo, Gadgets was a section of its own built on device records. On Ingenuary, Gadgets is a category under Tech, holding articles, and Inquiral has the same at `/tech/gadgets/`. That stays as it is. The device database, rebuilt from IDB, would be its own kind of content with its own address, such as `/devices/`, listing specs, and Livery would draw its pages. Nothing moves out of the Gadgets category.
-
-## Questions for the owner
-
-- Which ad network will ingenuary.com use, and does it place its own ads or fill places the theme leaves? Version 0.2.0 starts from the answer.

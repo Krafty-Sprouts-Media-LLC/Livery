@@ -37,11 +37,14 @@ Last updated: 18/12/2026.
 
 Each step is one version. A step starts only when the one before it is released, unless this file says otherwise.
 
-### 0.1.3: the two fixes
+### 0.1.3: matching the demo
 
-- #1: article text at 20px on phones, about 22px on wide screens.
+- #1: article text at 20px on phones, about 22px on wide screens, in the demo too.
 - #2: a story with no title gets readable words in its tile, its heading and its line in lists, and never an empty link.
-
+- #6, which also settles #3: the Krafty Sprouts Media line above the bar, with the light and dark switch on it as one button.
+- #4: the comment form drawn as the demo draws it, and the Website field, the remember box and the privacy line added to the demo.
+- #5: three footer menus, each with its own heading.
+- The Ingenuary mark as the default favicon, already in the repository.
 - **A parity pass, before 0.1.3 is released:** #3 and #4 were found by the owner, one page at a time. Before releasing, compare every kind of page in the theme with the demo by eye, at phone and computer widths, and file each difference. The automated parity check follows at 0.3.0.
 
 ### 0.2.0: places for display ads

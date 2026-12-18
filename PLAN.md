@@ -19,6 +19,7 @@ Last updated: 18/12/2026.
 |---|---|---|
 | [#1](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/1) | Article text is 19px on phones; try 20px | 0.1.3 |
 | [#2](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/2) | A story with no title shows as a blank tile | 0.1.3 |
+| [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.1.3 |
 
 ### In Teme, which Livery waits for or works around
 

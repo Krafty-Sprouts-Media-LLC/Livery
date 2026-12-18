@@ -20,6 +20,7 @@ Last updated: 18/12/2026.
 | [#1](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/1) | Article text is 19px on phones; try 20px | 0.1.3 |
 | [#2](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/2) | A story with no title shows as a blank tile | 0.1.3 |
 | [#3](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/3) | The light and dark switch shows Light, Dark and System; the demo has one button | 0.1.3 |
+| [#4](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/4) | The comment form doesn't match the demo, and the demo lacks the Website field, the remember box and the privacy line | 0.1.3 |
 
 ### In Teme, which Livery waits for or works around
 
@@ -37,6 +38,8 @@ Each step is one version. A step starts only when the one before it is released,
 
 - #1: article text at 20px on phones, about 22px on wide screens.
 - #2: a story with no title gets readable words in its tile, its heading and its line in lists, and never an empty link.
+
+- **A parity pass, before 0.1.3 is released:** #3 and #4 were found by the owner, one page at a time. Before releasing, compare every kind of page in the theme with the demo by eye, at phone and computer widths, and file each difference. The automated parity check follows at 0.3.0.
 
 ### 0.2.0: places for display ads
 

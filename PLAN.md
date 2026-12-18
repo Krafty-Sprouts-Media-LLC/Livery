@@ -55,8 +55,9 @@ The ad places now live in the main demo, `Demo/ingeuary/ingenuary-livery.html`: 
 - **The word "Advertisement" is small and stands upright beside each ad,** not above it, so it adds no height (18/12/2026).
 - **The top ad (A) sits above the bar, not under it,** on every page. It scrolls away and the bar stays at the top. Under the bar, the menus' dropdowns would cover it (18/12/2026).
 - **Front page: the top ad (A), one tile in the wall in place of a story (C), and above the footer (G).** A full-width band between rows of tiles (B) felt forced there, and is out (18/12/2026).
+- **Beside the article (E): chosen.** Under the contents list on computers, 300 × 250, or 300 × 600 where the screen is tall enough to show it with the list (18/12/2026).
 - **Tiles that stand in for a story are the kind of place that fits.** Two more are in the demo to try: a tile on category pages (C), and a tile beside *Read next* at the end of an article (I).
-- Still to decide: those two tiles, the band after the lead story on category pages (B), inside the article (D, Ad Placr's), beside the article (E), after the article (F), and the bar stuck to the foot of phones (H).
+- Still to decide: the tiles on category pages and beside Read next (C there, I), the band after the lead story on category pages (B), inside the article (D, Ad Placr's), after the article (F), and the bar stuck to the foot of phones (H).
 
 ### 0.3.0: the groundwork
 

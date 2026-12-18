@@ -25,7 +25,7 @@ Last updated: 18/12/2026.
 | Issue | What | What Livery does meanwhile |
 |---|---|---|
 | [teme#1215](https://github.com/temecms/teme/issues/1215) | A template can't know a picture's main colour | Paints each story by its category |
-| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title. The same article also went out untitled on a WordPress site, so the title was lost before it reached either | Nothing yet; #2 makes such a story readable |
+| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title. The same article also went out untitled on a WordPress site, so the title was lost before it reached either; lowered to later | Nothing yet; #2 makes such a story readable |
 | [teme#1218](https://github.com/temecms/teme/issues/1218) | A theme in a folder can't load its own PHP helpers | Does that work in Blade, in `single.blade.php`, `wall.blade.php` and `paint.blade.php` |
 
 ## What comes next, in order
@@ -39,13 +39,13 @@ Each step is one version. A step starts only when the one before it is released,
 
 ### 0.2.0: places for display ads
 
-Ingenuary will earn from display ads, and 0.1 has no place made for them: only Teme's general regions and the spaces between listed stories. The demo showed ad boxes, but nobody planned where an ad network's ads should go. This version does, before anything else is built on top.
+Ingenuary will earn from display ads, and Livery was designed without them. Ad Placr places ads only inside an article's text, by paragraph or heading; everything outside the text is the theme's to give or the ad network's to take. The demo drew a few grey boxes, but nobody planned where an ad network's ads go.
 
-- **Agree the places first, with the owner,** from the ad network the site will use (its sizes, and whether it places ads itself or into places the theme leaves).
-- Places to consider: under the bar on every page (728 × 90 or 970 × 250); inside the wall, after a whole row of stories (300 × 250 on phones, wider on computers); inside articles, which Ad Placr already does by paragraph or heading; in the article's stripe on computers, under the contents list (300 × 600, which needs the stripe at least 300px wide); after the article; and in the footer.
-- Each place is a region with its size and the narrowest screen it shows on, grouped as *Ad placements* in Content › Regions, so an ad network's code or a plugin's card can be put there and nothing loads on a phone that isn't meant for one.
-- Each place keeps its height before the ad arrives, so the page doesn't jump.
-- Labelled "Advertisement", as the demo did.
+1. **The owner names the ad network,** and whether it places its own ads, as Ezoic can, or fills places the site leaves.
+2. **A demo of the places, in new files** (`Demo/ingeuary/ingenuary-livery-ads/`), Livery with every place filled by a labelled box of its real size, on phones and computers. Nothing is built in the theme until the owner has seen it and chosen.
+3. **Then the theme:** each chosen place as a region with its size and the narrowest screen it shows on, under *Ad placements* in Content › Regions, holding its space before the ad arrives so the page doesn't jump, and labelled "Advertisement". The demo changes with it, so the two stay the same.
+
+Places to put in that demo: under the top bar on every page; after a whole row of stories on the front page and the category pages; a tall ad in the contents column beside an article on computers, which needs the column at least 300px wide; after the article; above the footer; and a sticky bar at the foot of phones, unless the network brings its own.
 
 ### 0.3.0: the groundwork
 
@@ -53,8 +53,8 @@ Nothing a reader sees changes. This makes Livery safe to keep changing.
 
 - `AGENTS.md` and `CLAUDE.md`: what Livery is, the rules below, how to build, check and release it.
 - `FINDINGS.md`: each Teme gap Livery met, its issue, and what Livery does until it is fixed. It starts with the three above.
-- **Checks anyone can run, first:** the browser checks from the first versions, kept in `tests/browser/`. They read balafama's own content through a private, read-only preview, so they need nothing new: no second copy of Teme and no made-up content.
-- **Tests with Teme's testing kit (`teme/testing`), later and only if worth it:** they make their own posts, pictures and menus for each test and throw them away after, so they can test what balafama's content doesn't have, such as a story with no title or a menu with headings. They need one development copy of Teme with its own database, shared by every theme and plugin in the workshop: one copy, not one per theme. They never run on balafama, whose database a test run would empty.
+- **Checks on balafama:** balafama is where every workshop theme and plugin is tried, with its real content, menus and plugins. The browser checks from the first versions go in `tests/browser/`, so anyone can run them against balafama.
+- **No Pest test suite.** Teme's testing kit empties the database it runs on, so it can never run on balafama; it would need a second copy of Teme, which this workshop doesn't keep.
 - **Parity with the demo.** The demo (`Demo/ingeuary/ingenuary-livery.html`) is the design the owner approved, so the theme must match it wherever nobody chose otherwise. A check opens the same kinds of page in both, at phone, tablet and computer widths, and compares the measured font sizes, line heights, weights, widths, spacing and colours of the same parts: the bar, the tiles, the article's title, intro, byline, text, headings, notes and tables, the contents list, comments and the footer. Every difference is either fixed or listed under *Deliberate differences* below, with the reason and the owner's yes.
 
 ### 0.4.0: setting up on ingenuary.com, and what that shows
@@ -110,7 +110,7 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 3. Run `node build.mjs`.
 4. Check it:
    - `php artisan teme:theme:check livery` in `balafama/` passes, within the size budgets;
-   - the tests pass, once 0.2.0 has them;
+   - the browser checks pass on balafama, once 0.3.0 has them;
    - read the changed pages on a phone and a computer, light and dark, with real content;
    - the parity check finds no difference that isn't listed under *Deliberate differences*. A change the owner asks for goes in the theme and the demo together, or into that list.
 5. Raise `version` in `teme-theme.json`, add its `CHANGELOG.md` heading, and update this file.
@@ -120,11 +120,15 @@ The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook 
 
 ## Menus on ingenuary.com
 
-Each place a theme leaves for a menu holds one menu, built under Content › Navigation; that is how Teme works. Livery's Footer columns turn the headings in one menu into columns, so the footer can have any number of them, edited in one place.
+A menu and the categories are separate things. Categories decide where an article lives and its address; a menu is a list of links the owner builds under Content › Navigation. Livery draws whatever menu is chosen for each of its three places, and never changes a category or an article. What goes in the menus is the owner's choice; this is a starting point.
 
-- **Header:** Vehicles, with Cars, Aircraft and Watercraft under it; Tech, with Gadgets; Science, with Energy; then Latest. These are the categories the site has now; add Tools & Machinery when it has stories.
+- **Header:** the top-level categories, Vehicles, Tech and Science, each with its subcategories under it, and Latest. Ingenuary's categories today: Vehicles (Aircraft, Bikes, Cars, Trains, Trucks, Watercraft); Tech (AI & Machine Learning, Apps & Software, Gadgets, Mobile, Social Media, Tools & Machinery); Science (Energy, Space); and Features.
 - **Footer columns:** a heading *About* with About, Our writers, Contact and Advertise; a heading *The small print* with Editorial policy, Affiliate disclosure, Privacy and Terms of use; a heading *More from Krafty Sprouts Media* with the sister sites. Each page has to exist first.
 - **Follow icons:** the site's social pages and its feed.
+
+## Gadgets and the device database
+
+In the demo, Gadgets was a section of its own built on device records. On Ingenuary, Gadgets is a category under Tech, holding articles, and Inquiral has the same at `/tech/gadgets/`. That stays as it is. The device database, rebuilt from IDB, would be its own kind of content with its own address, such as `/devices/`, listing specs, and Livery would draw its pages. Nothing moves out of the Gadgets category.
 
 ## Questions for the owner
 

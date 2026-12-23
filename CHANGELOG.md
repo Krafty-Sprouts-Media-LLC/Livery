@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - not released yet
+
+- List articles no longer show each number twice when the writer typed it with no full stop, as in "1 Ford Mustang Bullitt". A number that belongs to a name, such as "4 Runner" or a year, stays.
+- Headings numbered that way, 1, 2, 3, now make a list even when the title gives no count.
+- The reading time is gone from tiles and articles.
+
 ## 0.2.0 - 18/12/2026
 
 **Menus to choose again:** the Footer columns place is gone. Its one menu is now three, one for each column, under Content › Navigation.

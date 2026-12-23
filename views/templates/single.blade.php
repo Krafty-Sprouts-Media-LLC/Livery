@@ -13,34 +13,50 @@
     @php
         $heads = array_values(array_filter($page->headings, fn (array $h): bool => $h['level'] === 2));
         $bare = fn (string $words): string => (string) preg_replace('/^\s*(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '', $words);
+        $gap = '(?:\s|\xC2\xA0|&nbsp;)+';
         $chosen = mb_strtolower(trim((string) ($page->field('layout')?->text ?? '')));
         $items = [];
 
         if (($themeSettings['number_lists'] ?? true) && $chosen !== 'article') {
-            $numbered = [];
-            foreach ($heads as $i => $head) {
-                if (preg_match('/^\s*(\d{1,2})[.)]\s/', $head['text'], $m) === 1 && (int) $m[1] === count($numbered) + 1) {
-                    $numbered[] = $i;
+            $run = function (string $after) use ($heads): array {
+                $found = [];
+                foreach ($heads as $i => $head) {
+                    if (preg_match('/^\s*(\d{1,2})'.$after.'/', $head['text'], $m) === 1 && (int) $m[1] === count($found) + 1) {
+                        $found[] = $i;
+                    }
                 }
-            }
+
+                return $found;
+            };
+            $numbered = $run('[.)]\s');
+            $spaced = $run($gap);
             preg_match_all('/(?<![\d,.$€£-])\d{1,2}(?![\d,.%-])/', $page->title, $m);
             $count = array_values(array_filter(array_map('intval', $m[0]), fn (int $n): bool => $n > 2))[0] ?? 0;
             $items = match (true) {
                 $count > 0 && count($numbered) >= $count => array_slice($numbered, 0, $count),
                 count($numbered) > 2 => $numbered,
+                $count > 0 && count($spaced) >= $count => array_slice($spaced, 0, $count),
                 $count > 0 && count($heads) >= $count => range(0, $count - 1),
+                count($spaced) > 2 => $spaced,
                 $chosen === 'list' => array_keys(array_filter($heads, fn (array $h): bool => preg_match('/^(frequently asked|faqs?\b|conclusion|final (thoughts|verdict)|the bottom line|in summary)/i', $bare($h['text'])) !== 1)),
                 default => [],
             };
         }
 
         $order = array_flip($items);
+        // "1 Ford", with no full stop: the number is the writer's own only when the list starts at 1 and most of it is
+        // numbered so. Otherwise it belongs to the name, as in "4 Runner".
+        $plain = array_filter($items, fn (int $i): bool => preg_match('/^\s*\d{1,2}'.$gap.'/', $heads[$i]['text']) === 1);
+        $typed = count($plain) * 2 > count($items) && preg_match('/^\s*1'.$gap.'/', $heads[$items[0]]['text']) === 1;
         $places = [];
         $parts = [['id' => 'story', 'name' => __('Opening')]];
         $jumps = [];
         foreach ($heads as $i => $head) {
             $name = $items === [] ? $head['text'] : $bare($head['text']);
             $number = isset($order[$i]) ? $order[$i] + 1 : null;
+            if ($typed && $number !== null && $name === $head['text']) {
+                $name = (string) preg_replace('/^\s*\d{1,2}'.$gap.'/', '', $name);
+            }
             $places[$head['id']] = [$number, $name];
             $parts[] = ['id' => $head['id'], 'name' => ($number !== null ? $number.'. ' : '').$name];
             if ($number !== null) {
@@ -51,10 +67,13 @@
         $body = preg_replace('~<p[^>]*><strong>((?:Key (?:Insight|Point|Takeaway|Fact)|Pro Tip|Quick Tip|Important Note|Common Mistake|Warning|Note)s?):?</strong>:?\s*(.*?)</p>~si', '<div class="aside-note"><strong>$1</strong><p>$2</p></div>', $page->bodyHtml) ?? $page->bodyHtml;
         if ($items !== []) {
             $strip = fn (string $html): string => (string) preg_replace('/^(\s*(?:<[^>]+>\s*)*)(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '$1', $html);
-            $body = preg_replace_callback('~<h([23])\b([^>]*)>(.*?)</h\1>~s', function (array $h) use ($places, $strip): string {
+            $body = preg_replace_callback('~<h([23])\b([^>]*)>(.*?)</h\1>~s', function (array $h) use ($places, $strip, $typed, $gap): string {
                 $id = preg_match('/\bid="([^"]*)"/', $h[2], $m) === 1 ? html_entity_decode($m[1]) : '';
                 $number = $h[1] === '2' ? ($places[$id][0] ?? null) : null;
                 $words = $strip($h[3]);
+                if ($typed && $number !== null && $words === $h[3]) {
+                    $words = (string) preg_replace('/^(\s*(?:<[^>]+>\s*)*)\d{1,2}'.$gap.'/', '$1', $words);
+                }
 
                 return $number === null
                     ? "<h{$h[1]}{$h[2]}>{$words}</h{$h[1]}>"
@@ -88,7 +107,7 @@
                 <div class="byline">
                     <p>
                         @foreach ($page->authors as $author)@if (! $loop->first){{ $loop->last ? ' '.__('and').' ' : ', ' }}@endif @if ($author->url !== '')<a href="{{ $author->url }}" rel="author">{{ $author->name }}</a>@else<b>{{ $author->name }}</b>@endif @endforeach
-                        <span class="sub"><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>, {{ trans_choice(':count minute read', $page->readingMinutes, ['count' => $page->readingMinutes]) }}@if ($page->updatedText !== null && $page->updated !== null)<br>{{ __('Updated') }} <time datetime="{{ $page->updated->format(DATE_ATOM) }}">{{ $page->updatedText }}</time>@endif</span>
+                        <span class="sub"><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>@if ($page->updatedText !== null && $page->updated !== null)<br>{{ __('Updated') }} <time datetime="{{ $page->updated->format(DATE_ATOM) }}">{{ $page->updatedText }}</time>@endif</span>
                     </p>
                     <div class="acts">
                         @if ($page->comments !== null && ($page->comments->open || $page->comments->count > 0))

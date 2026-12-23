@@ -28,7 +28,7 @@ Nothing needs marking up.
 
 | In the article | What readers see |
 |---|---|
-| Headings numbered 1, 2, 3, or a title with a count such as "10 Cars Worth Collecting" and at least that many main headings | Numbered items and a list to jump from |
+| Headings numbered 1, 2, 3, with or without a full stop, or a title with a count such as "10 Cars Worth Collecting" and at least that many main headings | Numbered items and a list to jump from |
 | A paragraph that starts with a bold label such as **Key Insight:**, **Pro Tip:**, **Key Points:** or **Note:** | A tinted note |
 | Three or more main headings | The contents list |
 

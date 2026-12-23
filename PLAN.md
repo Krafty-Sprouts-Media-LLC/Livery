@@ -17,7 +17,7 @@ Last updated: 18/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#7](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/7) | Remove the reading time from tiles and articles, in the theme and the demo | Later |
+| [#7](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/7) | Remove the reading time from tiles and articles, in the theme and the demo | 0.2.1 |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 | [#10](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/10) | List articles show each number twice when the heading's number has no full stop ("1 Ford Mustang Bullitt") | 0.2.1 |
@@ -47,9 +47,10 @@ It was planned as 0.1.3. It adds features and replaces the Footer columns place,
 - The Ingenuary mark as the default favicon, already in the repository.
 - **The parity pass (done 18/12/2026):** about 45 parts measured in the theme and the demo at three widths, and eight kinds of page compared side by side on a phone and a computer. Fixed with it: the subcategory buttons, where a page's text sits, the "at a glance" box, medium tile titles on phones, and the "not found" button. What is left is #8 and #9.
 
-### 0.2.1: numbers shown twice
+### 0.2.1: numbers shown twice, and the reading time (built, waiting for the owner's yes to release)
 
-- #10: take off a typed number followed only by a space when it is the item's own place in the list, and keep every other number, such as a year.
+- #10: a typed number followed only by a space is taken off when the list starts at 1 and more than half its items are numbered. Any other number stays, such as a year or "4 Runner".
+- #7: no reading time on tiles or articles, in the theme and the demo.
 
 ### 0.3.0: places for display ads
 

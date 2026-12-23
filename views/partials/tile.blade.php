@@ -9,7 +9,10 @@
         @if ($shape === 'side' && ($item->standfirst ?? '') !== '')
             <p>{{ $item->standfirst }}</p>
         @endif
-        <p class="sub">{{ implode(', ', array_filter([($label ?? '') !== '' ? $label : $item->kicker?->name, $item->readingMinutes ? trans_choice(':count minute read', $item->readingMinutes, ['count' => $item->readingMinutes]) : null])) }}</p>
+        @php($why = ($label ?? '') !== '' ? $label : (string) $item->kicker?->name)
+        @if ($why !== '')
+            <p class="sub">{{ $why }}</p>
+        @endif
     </div>
     @if ($item->image !== null)
         <figure><x-teme::image :id="$item->image->id" :context="$shape === 'side' ? 'lead' : 'card'" :priority="$priority ?? false" :decorative="true" /></figure>

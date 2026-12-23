@@ -5,6 +5,7 @@
 - Four places for ads, under *Ad placements* in Content › Regions: above the bar, a tile on the front page, beside the article, and above the footer. They take any network's ad, hold its space before it arrives, and carry the word Advertisement. An empty place shows nothing.
 - The place beside the article is for computers only. Phones and tablets never load it.
 - Pages with nothing to read, such as "not found", errors, password pages and the reply form, carry no ads.
+- The main headings inside an article are cut to fit, as titles are: short ones run wide, long ones close up, and very long ones are smaller.
 - On tablets the walls have no holes, however many stories there are.
 
 ## 0.2.1 - 23/12/2026

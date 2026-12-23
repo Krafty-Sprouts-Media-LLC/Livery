@@ -82,6 +82,11 @@ foreach (json_decode(file_get_contents(__DIR__.'/numbers.json'), true, flags: JS
         eval($parts);
         preg_match_all('~<h2([^>]*)>(.*?)</h2>~s', $opening.$body, $m, PREG_SET_ORDER);
 
+        $cuts = array_filter($m, fn (array $h): bool => preg_match('/style="--wd:(\d+)%"/', $h[1], $w) !== 1 || $w[1] < 72 || $w[1] > 124);
+        if ($cuts !== []) {
+            throw new RuntimeException('A heading is not cut to fit: '.$cuts[array_key_first($cuts)][0]);
+        }
+
         return [
             'headings' => array_map(fn (array $h): array => [preg_match('/data-no="(\d+)"/', $h[1], $n) ? (int) $n[1] : null, $words(preg_replace('~<b class="no">.*?</b>~', '', $h[2]))], $m),
             'contents' => array_map(fn (array $p): string => $words($p['name']), array_slice($parts, 1)),

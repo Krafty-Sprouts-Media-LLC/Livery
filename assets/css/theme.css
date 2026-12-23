@@ -1214,6 +1214,9 @@
     .text > h2 {
         font-size: 1.75em;
     }
+    .text > h2.long {
+        font-size: 1.55em;
+    }
     .text > :first-child {
         margin-top: 0;
     }
@@ -1312,6 +1315,7 @@
     }
     .jump-list p {
         font-weight: 750;
+        font-stretch: 100%;
         line-height: 1.06;
         letter-spacing: -0.012em;
         font-size: 1.5rem;

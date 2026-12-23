@@ -151,7 +151,20 @@ const PARTS = [
 ];
 
 /** part, property (or *), width (or *), and why it is not a bug. */
-const KNOWN = [];
+const KNOWN = [
+    [
+        'list number',
+        '*',
+        1536,
+        'the ad beside the demo article narrows its text to the smaller layout; the theme page has none',
+    ],
+    [
+        'stripe',
+        'shown',
+        390,
+        'on a phone the demo keeps the stripe as the line under the bar; the theme has .now for it',
+    ],
+];
 
 const chrome = await browser();
 const { ok, finish } = report();
@@ -167,6 +180,8 @@ const read = async (address, asks, width) => {
                 if (!e) return null;
                 const title = e.matches('.no') ? e.parentElement : e;
                 const was = [title.className, title.style.cssText];
+                // The picture's shape decides how wide the title's panel is.
+                document.querySelector('.hood')?.style.setProperty('--ratio', '1.5');
                 if (cut) {
                     title.classList.remove('brief', 'mid', 'long');
                     title.classList.add(cut);

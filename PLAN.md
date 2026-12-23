@@ -72,6 +72,7 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - `tests/browser/`: the checks used so far, for anyone to run on balafama, with the parity check against the demo.
 - `tests/logic/`: which headings make a list, and how a wall is laid out, checked with PHP alone.
 - `.github/workflows/checks.yml`: on every push, the built files, the version, the budgets and the logic. On a version tag, it publishes the release.
+- The parity check found its first bug on its first run, and 0.3.0 fixes it: headings inside an article were never cut to fit ([#11](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/11)).
 - No Pest tests: Teme's kit empties the database it runs on, and this workshop keeps no second copy of Teme.
 
 ### 0.5.0: setting up on ingenuary.com, and what that shows

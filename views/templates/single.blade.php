@@ -80,6 +80,16 @@
                     : "<h2{$h[2]} data-no=\"{$number}\"><b class=\"no\">{$number}<span class=\"sr-only\">.</span></b><span>{$words}</span></h2>";
             }, $body) ?? $body;
         }
+        // The article's own main headings are cut to fit, as titles are (partials/cut.blade.php).
+        $body = preg_replace_callback('~<h2\b([^>]*\bid="([^"]*)"[^>]*)>~', function (array $h) use ($places): string {
+            $name = $places[html_entity_decode($h[2])][1] ?? null;
+            if ($name === null || preg_match('/\b(?:class|style)=/', $h[1]) === 1) {
+                return $h[0];
+            }
+            $letters = mb_strlen($name);
+
+            return '<h2'.$h[1].' style="--wd:'.(int) round(max(72, min(124, 138 - $letters * 0.9))).'%"'.($letters > 62 ? ' class="long"' : '').'>';
+        }, $body) ?? $body;
         $opening = '';
         if (count($jumps) > 2 && preg_match('~<h2\b~', $body, $m, PREG_OFFSET_CAPTURE) === 1) {
             $opening = substr($body, 0, $m[0][1]);

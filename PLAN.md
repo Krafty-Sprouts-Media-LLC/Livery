@@ -2,11 +2,11 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 18/12/2026.
+Last updated: 23/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.2.0, the newest release, installed from this repository.
+- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.2.1 is released and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 - **Not yet in place:** places made for display ads; the notes that tell the next person or agent how to work on Livery (`AGENTS.md`, `CLAUDE.md`), a list of Teme's gaps (`FINDINGS.md`), and tests anyone can run.
 - **How it was checked so far:** Teme's theme check, and scripts run on one computer against balafama's content: readability, overflow, clipped words, tap sizes, menus, the contents list, phones, dark mode and running with no script. Those scripts are not in this repository, so nobody else can run them again.
@@ -17,10 +17,8 @@ Last updated: 18/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#7](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/7) | Remove the reading time from tiles and articles, in the theme and the demo | 0.2.1 |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
-| [#10](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/10) | List articles show each number twice when the heading's number has no full stop ("1 Ford Mustang Bullitt") | 0.2.1 |
 
 ### In Teme, which Livery waits for or works around
 
@@ -47,7 +45,7 @@ It was planned as 0.1.3. It adds features and replaces the Footer columns place,
 - The Ingenuary mark as the default favicon, already in the repository.
 - **The parity pass (done 18/12/2026):** about 45 parts measured in the theme and the demo at three widths, and eight kinds of page compared side by side on a phone and a computer. Fixed with it: the subcategory buttons, where a page's text sits, the "at a glance" box, medium tile titles on phones, and the "not found" button. What is left is #8 and #9.
 
-### 0.2.1: numbers shown twice, and the reading time (built, waiting for the owner's yes to release)
+### 0.2.1: numbers shown twice, and the reading time (released 23/12/2026)
 
 - #10: a typed number followed only by a space is taken off when the list starts at 1 and more than half its items are numbered. Any other number stays, such as a year or "4 Runner".
 - #7: no reading time on tiles or articles, in the theme and the demo.

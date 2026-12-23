@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 - not released yet
+## 0.2.1 - 23/12/2026
 
 - List articles no longer show each number twice when the writer typed it with no full stop, as in "1 Ford Mustang Bullitt". A number that belongs to a name, such as "4 Runner" or a year, stays.
 - Headings numbered that way, 1, 2, 3, now make a list even when the title gives no count.

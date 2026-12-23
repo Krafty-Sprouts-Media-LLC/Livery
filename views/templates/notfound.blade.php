@@ -1,5 +1,6 @@
 {{-- Nothing at this address: said plainly, with a search and the newest stories. --}}
 @extends('theme::layouts.base')
+@section('no-ads', 'yes')
 
 @section('main')
     @include('theme::partials.head', ['title' => __('We couldn’t find that page'), 'line' => __('It may have moved, or the address may have a typo. Try a search, or start from one of the newest stories.')])

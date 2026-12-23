@@ -121,16 +121,21 @@
                 <figure>{!! $picture !!}</figure>
             @endif
         </header>
-        <div class="body{{ $striped ? '' : ' plain' }}">
+        @php($beside = false)
+        @regionHasContent('ad-beside')
+            @php($beside = $striped)
+        @endregionHasContent
+        <div class="body{{ $striped ? '' : ' plain' }}{{ $beside ? ' with-ad' : '' }}">
             @if ($striped)
-                <nav class="stripe" aria-label="{{ __('In this story') }}">
+                <div class="stripe">
                     <div class="parts">
-                        @include('theme::partials.parts', ['parts' => $parts])
+                        <nav aria-label="{{ __('In this story') }}">@include('theme::partials.parts', ['parts' => $parts])</nav>
                         @if ($page->kicker !== null)
                             <a class="back" href="{{ $page->kicker->url }}">{{ __('More in :topic', ['topic' => $page->kicker->name]) }}</a>
                         @endif
+                        @includeWhen($beside, 'theme::partials.ad', ['region' => 'ad-beside'])
                     </div>
-                </nav>
+                </div>
                 <details class="now">
                     <summary><span data-now>{{ __('In this story') }}</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></summary>
                     <nav aria-label="{{ __('In this story') }}">@include('theme::partials.parts', ['parts' => $parts])</nav>

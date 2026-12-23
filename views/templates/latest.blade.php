@@ -9,7 +9,7 @@
     @if ($items === [])
         <div class="band"><p>{{ __('Nothing published yet.') }}</p></div>
     @else
-        @include('theme::partials.wall', ['items' => $items, 'lead' => $page->lead !== null])
+        @include('theme::partials.wall', ['items' => $items, 'lead' => $page->lead !== null, 'ad' => $page->lead !== null])
     @endif
     @if ($page->lead !== null)
         @regionHasContent('front-page')

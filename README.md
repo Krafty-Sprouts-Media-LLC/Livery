@@ -22,6 +22,21 @@ It was designed for [Ingenuary](https://ingenuary.com/), a magazine about vehicl
 
 Regions, under **Content › Regions**: *Front page, under the wall*; *After the article*; and *Footer, such as a newsletter*.
 
+## Ads
+
+Four regions under **Content › Regions**, *Ad placements*, take an ad from any network. Each shows only while it holds something.
+
+To fill one: open the region, add a **Custom HTML** card, paste the network's code for one ad, list the websites it loads from, and publish. Only administrators can add or change that card's code.
+
+| Place | Size on computers | Size on phones |
+|---|---|---|
+| Above the bar, every page | 970 × 90 | 320 × 100 |
+| A tile on the front page | 300 × 250 | 300 × 250 |
+| Beside the article, under its contents list | 300 × 250, or up to 300 × 600 on screens 940 pixels tall or more | Not loaded |
+| Above the footer, every page | 970 × 250 | 300 × 250 |
+
+Choose the network's responsive units where it has them: a fixed 970-pixel ad is cut off at the sides on a phone or a tablet. The place beside the article needs an article with a contents list. Ads inside the text are a plugin's work, such as Ad Placr's.
+
 ## What it reads from the writing
 
 Nothing needs marking up.

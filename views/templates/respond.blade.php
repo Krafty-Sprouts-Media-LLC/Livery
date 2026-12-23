@@ -1,5 +1,6 @@
 {{-- Core's pages about writing a comment: the reply page without JavaScript, and the answer to a form posted without it. The words are core's. --}}
 @extends('theme::layouts.base')
+@section('no-ads', 'yes')
 
 @section('main')
     <header class="head">

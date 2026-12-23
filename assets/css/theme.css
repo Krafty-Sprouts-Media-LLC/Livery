@@ -608,7 +608,7 @@
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-auto-rows: minmax(clamp(210px, 17.5cqi, 330px), auto);
     }
-    .wall > :not(.tile) {
+    .wall > :not(.tile, .ad-tile) {
         grid-column: 1 / -1;
         padding: 24px var(--gut);
     }
@@ -1134,6 +1134,9 @@
         padding: 26px 0 22px;
         padding-inline-start: var(--gut);
     }
+    .parts > nav {
+        display: contents;
+    }
     .parts {
         height: 100%;
         display: flex;
@@ -1597,6 +1600,91 @@
     }
 
     /* ==========================================================================
+       Places for ads
+       Each holds its ad's space before the ad arrives, so the page doesn't jump.
+       ========================================================================== */
+
+    .ad-place {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        padding: 18px var(--gut);
+        background: var(--paper);
+        min-width: 0;
+        overflow-x: clip;
+    }
+    .ad-place > span {
+        flex: none;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-size: 0.75rem;
+        line-height: 1;
+        color: var(--muted);
+    }
+    .ad-space {
+        flex: none;
+        width: min(100% - 18px, var(--ad-w));
+        min-height: var(--ad-h);
+        display: grid;
+        align-content: center;
+        overflow-x: clip;
+        text-align: center;
+    }
+    .ad-space :is(img, iframe, ins) {
+        margin-inline: auto;
+    }
+    .ad-top {
+        --ad-w: 970px;
+        --ad-h: 90px;
+        padding-block: 12px;
+        border-bottom: 1px solid var(--line);
+    }
+    .ad-bottom {
+        --ad-w: 970px;
+        --ad-h: 250px;
+    }
+    .ad-tile {
+        display: grid;
+        align-content: center;
+        min-width: 0;
+        background: var(--soft);
+        color: var(--ink);
+    }
+    .ad-wall {
+        --ad-w: 300px;
+        --ad-h: 250px;
+        padding: 18px;
+        background: none;
+    }
+    .ad-beside {
+        --ad-w: 300px;
+        --ad-h: 250px;
+        flex: none;
+        justify-content: flex-start;
+        padding: 18px 0 0;
+        background: none;
+    }
+    .ad-beside > span {
+        color: var(--on);
+    }
+    /* the list keeps some room of its own and scrolls; the ad keeps its size */
+    .with-ad .parts ol {
+        flex: 1 1 auto;
+        min-height: 150px;
+    }
+    @media (min-width: 1081px) {
+        .with-ad {
+            grid-template-columns: clamp(372px, 25cqi, 396px) minmax(0, 1fr);
+        }
+    }
+    @media (min-height: 940px) {
+        .ad-beside {
+            --ad-h: 600px;
+        }
+    }
+
+    /* ==========================================================================
        The footer
        ========================================================================== */
 
@@ -1658,6 +1746,9 @@
        ========================================================================== */
 
     @media (max-width: 1080px) {
+        .ad-beside {
+            display: none;
+        }
         .bar-menu {
             display: none;
         }
@@ -1713,10 +1804,13 @@
         .w4 {
             grid-column: span 6;
         }
-        .w8 {
+        .w8,
+        .odd {
             grid-column: 1 / -1;
         }
+        /* two across: a later tile moves up into a hole a row of three leaves */
         .wall {
+            grid-auto-flow: row dense;
             grid-auto-rows: minmax(240px, auto);
         }
     }
@@ -1727,6 +1821,14 @@
         }
         .find > summary span {
             display: none;
+        }
+        .ad-top {
+            --ad-w: 320px;
+            --ad-h: 100px;
+            padding-inline: 4px;
+        }
+        .ad-bottom {
+            --ad-w: 300px;
         }
         .logo {
             font-size: 1.35rem;

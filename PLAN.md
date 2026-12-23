@@ -50,7 +50,13 @@ It was planned as 0.1.3. It adds features and replaces the Footer columns place,
 - #10: a typed number followed only by a space is taken off when the list starts at 1 and more than half its items are numbered. Any other number stays, such as a year or "4 Runner".
 - #7: no reading time on tiles or articles, in the theme and the demo.
 
-### 0.3.0: places for display ads
+### 0.3.0: places for display ads (built, waiting for the owner's yes to release)
+
+Built 23/12/2026: A, C on the front page, E and G, as the regions `ad-top`, `ad-wall`, `ad-beside` and `ad-bottom`. Decided while building:
+
+- **No ads where there is nothing to read:** "not found", errors, password pages and the reply form. Ad networks commonly forbid ads on such pages. The demo's "not found" page has none either.
+- **The front page tile adds a tile and leaves no story out.** It takes the first place wide enough for a 300-pixel ad after the first two rows.
+- **Beside the article starts at 1081 pixels,** and only where the article has a contents list. The column is wider while an ad is in it, as in the demo.
 
 Ingenuary will earn from display ads, and Livery was designed without them. Ad Placr places ads only inside an article's text, by paragraph or heading; everything outside the text is the theme's to give or the ad network's to take. The demo drew a few grey boxes, but nobody planned where an ad network's ads go.
 

@@ -1,0 +1,71 @@
+<?php
+
+// balafama wearing Livery, for the browser checks: tests/browser/run.mjs starts it. Read-only and GET only: the active
+// theme, the menus and the ads are set in this process's memory, never saved, and the page cache is off.
+$root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/run.mjs.');
+$theme = dirname(__DIR__, 2);
+$path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+if ($_SERVER['REQUEST_METHOD'] !== 'GET' || str_contains($path, '..')) {
+    http_response_code(405);
+
+    return;
+}
+$file = str_starts_with($path, '/themes/livery/') ? $theme.'/public/'.substr($path, 15) : $root.'/public'.$path;
+if ($path !== '/' && is_file($file) && ! str_ends_with($file, '.php')) {
+    $types = ['css' => 'text/css', 'js' => 'text/javascript', 'woff2' => 'font/woff2', 'webp' => 'image/webp', 'svg' => 'image/svg+xml', 'png' => 'image/png', 'jpg' => 'image/jpeg'];
+    header('Content-Type: '.($types[pathinfo($file, PATHINFO_EXTENSION)] ?? 'application/octet-stream'));
+    readfile($file);
+
+    return;
+}
+foreach (['TEME_THEME_PATHS' => $theme, 'PAGE_CACHE_ENABLED' => 'false', 'APP_URL' => 'http://'.$_SERVER['HTTP_HOST']] as $key => $value) {
+    putenv("$key=$value");
+    $_ENV[$key] = $_SERVER[$key] = $value;
+}
+chdir($root.'/public');
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = $root.'/public/index.php';
+define('LARAVEL_START', microtime(true));
+require $root.'/vendor/autoload.php';
+$app = require $root.'/bootstrap/app.php';
+$app->booted(function ($app): void {
+    $app->resolving(App\Domain\Themes\ActiveTheme::class, function ($active) use ($app): void {
+        $livery = $app->make(App\Domain\Themes\ThemeRegistry::class)->find('livery');
+        (fn () => [$this->read, $this->theme] = [true, $livery])->call($active);
+        (fn () => $this->point())->call($active);
+    });
+    // Made-up subcategories, on a tag page asked for with ?topics.
+    Illuminate\Support\Facades\View::composer('theme::templates.archive', function ($view): void {
+        if (! isset($_GET['topics'])) { return; }
+        $page = $view->getData()['page'];
+        $copy = function (object $o, array $new): object { $v = array_merge(get_object_vars($o), $new); $r = new ReflectionClass($o); return $r->newInstanceArgs(array_map(fn ($p) => $v[$p->getName()], $r->getConstructor()->getParameters())); };
+        $t = fn ($n) => new App\Domain\Site\ViewModels\TermLink($n, '/x/', 'category');
+        $new = $_GET['topics'] === 'up' ? ['parent' => $t('Vehicles')] : ['children' => array_map($t, ['Aircraft', 'Bikes', 'Cars', 'Trains', 'Trucks', 'Watercraft'])];
+        $view->with('page', $copy($page, ['subject' => $copy($page->subject, $new)]));
+    });
+    // Made-up ads in the four places, on a page asked for with ?ads; ?ads=wall fills that one alone. In memory only.
+    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
+        if (! isset($_GET['ads'])) { return; }
+        $made = [];
+        foreach (['ad-top' => ['970x90', '320x100', null], 'ad-wall' => ['300x250', '300x250', null], 'ad-beside' => ['300x250', '300x250', 1081], 'ad-bottom' => ['970x250', '300x250', null]] as $slug => [$wide, $phone, $min]) {
+            if ($_GET['ads'] !== '1' && $slug !== 'ad-'.$_GET['ads']) { continue; }
+            $made[$slug] = ['html' => '<a class="fake" href="https://example.com/">'.$slug.'</a>', 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
+        }
+        (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
+    });
+    // Made-up menus, set in memory before a page is drawn.
+    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
+        $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => $u === '/tag/stroke/', 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n, 'children' => $c];
+        $head = fn (string $l, array $c): array => ['label' => $l, 'url' => null, 'current' => false, 'opensNewTab' => false, 'heading' => true, 'network' => null, 'children' => $c];
+        $slots = [
+            'primary' => ['label' => 'Header', 'tree' => [$link('Tech', '/a/', [$link('Gadgets', '/a/g/'), $link('Apps & Software', '/a/s/')]), $link('Vehicles', '/tag/stroke/'), $link('Science', '/c/'), $head('More', [$link('Tools & Machinery', '/d/'), $link('Latest', '/e/')])]],
+            'network' => ['label' => 'n', 'tree' => [$link('Animal of Things | Animals', 'https://example.com/1', [], 'none'), $link('Homequirer | Homes', 'https://example.com/2', [], 'none'), $link('Inquiral | Films, shows and games', 'https://example.com/3', [], 'none'), $link('The Quirer', 'https://example.com/4', [], 'none'), $link('The Verbalia', 'https://example.com/5', [], 'none'), $link('Bingegy', 'https://example.com/6', [], 'none')]],
+            'footer-1' => ['label' => '1', 'tree' => [$link('About Ingenuary', '/about/'), $link('Our writers', '/w/'), $link('How we measure', '/h/'), $link('Contact', '/co/'), $link('Advertise', '/ad/')]],
+            'footer-2' => ['label' => '2', 'tree' => [$link('Editorial policy', '/ed/'), $link('Affiliate disclosure', '/af/'), $link('Privacy', '/p/'), $link('Terms of use', '/t/')]],
+            'footer-3' => ['label' => '3', 'tree' => [$link('Animal of Things | Animals', 'https://example.com/1'), $link('Homequirer', 'https://example.com/2'), $link('Inquiral', 'https://example.com/3'), $link('The Quirer', 'https://example.com/4'), $link('The Verbalia', 'https://example.com/5'), $link('Bingegy', 'https://example.com/6')]],
+            'social' => ['label' => 'Follow icons', 'tree' => [$link('Facebook', 'https://example.com/f', [], 'facebook'), $link('X', 'https://example.com/x', [], 'x'), $link('Instagram', 'https://example.com/i', [], 'instagram'), $link('YouTube', 'https://example.com/y', [], 'youtube'), $link('LinkedIn', 'https://example.com/l', [], 'linkedin'), $link('RSS feed', '/feed/', [], 'rss')]],
+        ];
+        (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
+    });
+});
+$app->handleRequest(Illuminate\Http\Request::capture());

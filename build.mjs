@@ -26,7 +26,8 @@ for (const [source, kind] of [
     ['assets/css/theme.css', 'css'],
     ['assets/js/theme.js', 'js'],
 ]) {
-    const code = lighter[kind](readFileSync(new URL(source, import.meta.url), 'utf8')) + '\n';
+    const code =
+        lighter[kind](readFileSync(new URL(source, import.meta.url), 'utf8').replace(/\r\n/g, '\n')) + '\n';
     const name = `theme-${createHash('sha256').update(code).digest('hex').slice(0, 8)}.${kind}`;
     writeFileSync(new URL(`assets/${name}`, out), code);
     kept.add(name);

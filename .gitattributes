@@ -1,0 +1,15 @@
+# The built files are named by their contents, so line endings must not change between computers.
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+
+# What a site doesn't need stays out of the package it installs.
+/.github export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.oxfmtrc.json export-ignore
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+/FINDINGS.md export-ignore
+/PLAN.md export-ignore

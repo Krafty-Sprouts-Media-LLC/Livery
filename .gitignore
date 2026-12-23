@@ -6,3 +6,5 @@ Thumbs.db
 node_modules/
 vendor/
 public/hot
+# Copies of balafama pages the browser checks work from
+tests/browser/.saved/

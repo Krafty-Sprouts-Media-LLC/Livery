@@ -8,8 +8,6 @@ Last updated: 23/12/2026.
 
 - **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.2.1 is released and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
-- **Not yet in place:** places made for display ads; the notes that tell the next person or agent how to work on Livery (`AGENTS.md`, `CLAUDE.md`), a list of Teme's gaps (`FINDINGS.md`), and tests anyone can run.
-- **How it was checked so far:** Teme's theme check, and scripts run on one computer against balafama's content: readability, overflow, clipped words, tap sizes, menus, the contents list, phones, dark mode and running with no script. Those scripts are not in this repository, so nobody else can run them again.
 
 ## Open issues
 
@@ -20,15 +18,7 @@ Last updated: 23/12/2026.
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
-### In Teme, which Livery waits for or works around
-
-| Issue | What | What Livery does meanwhile |
-|---|---|---|
-| [teme#1215](https://github.com/temecms/teme/issues/1215) | A template can't know a picture's main colour | Paints each story by its category |
-| [teme#1217](https://github.com/temecms/teme/issues/1217) | An item can be published with an empty title. The same article also went out untitled on a WordPress site, so the title was lost before it reached either; lowered to later | Nothing: a title is Teme's to require, so #2 was closed (the owner's call, 18/12/2026) |
-| [teme#1218](https://github.com/temecms/teme/issues/1218) | A theme in a folder can't load its own PHP helpers | Does that work in Blade, in `single.blade.php`, `wall.blade.php` and `paint.blade.php` |
-
-A menu link also has no field for a short description, which the list of sister sites shows. Livery reads it from the label, after a bar.
+In Teme: see `FINDINGS.md`.
 
 ## What comes next, in order
 
@@ -74,16 +64,15 @@ The ad places now live in the main demo, `Demo/ingeuary/ingenuary-livery.html`: 
 - **Tiles that stand in for a story are the kind of place that fits.** Two more are in the demo to try: a tile on category pages (C), and a tile beside *Read next* at the end of an article (I).
 - Still to decide: the tiles on category pages and beside Read next (C there, I), the band after the lead story on category pages (B), inside the article (D, Ad Placr's), after the article (F), and the bar stuck to the foot of phones (H).
 
-### 0.4.0: the groundwork
+### 0.4.0: the groundwork (done 23/12/2026)
 
-Nothing a reader sees changes. This makes Livery safe to keep changing.
+Nothing a reader sees or a site installs changed, so it has no release of its own; it lies in the repository and stays out of the package.
 
-- `AGENTS.md` and `CLAUDE.md`: what Livery is, the rules below, how to build, check and release it.
-- `FINDINGS.md`: each Teme gap Livery met, its issue, and what Livery does until it is fixed. It starts with the three above.
-- **Checks on balafama:** balafama is where every workshop theme and plugin is tried, with its real content, menus and plugins. The browser checks from the first versions go in `tests/browser/`, so anyone can run them against balafama.
-- **A GitHub workflow** (`.github/workflows/`): on every push it runs `node build.mjs`, fails when the built files differ from those committed, and checks the stylesheet and script against Teme's budgets (15 KB and 20 KB compressed); on a version tag it checks that `teme-theme.json`, `CHANGELOG.md` and the tag name the same version, and makes the GitHub release from that version's changelog heading. Teme's full theme check and the visual checks still run on balafama.
-- **No Pest test suite.** Teme's testing kit empties the database it runs on, so it can never run on balafama; it would need a second copy of Teme, which this workshop doesn't keep.
-- **Parity with the demo.** The demo (`Demo/ingeuary/ingenuary-livery.html`) is the design the owner approved, so the theme must match it wherever nobody chose otherwise. A check opens the same kinds of page in both, at phone, tablet and computer widths, and compares the measured font sizes, line heights, weights, widths, spacing and colours of the same parts: the bar, the tiles, the article's title, intro, byline, text, headings, notes and tables, the contents list, comments and the footer. Every difference is either fixed or listed under *Deliberate differences* below, with the reason and the owner's yes.
+- `AGENTS.md` and `CLAUDE.md`: how to change, check and release Livery. `FINDINGS.md`: Teme's gaps.
+- `tests/browser/`: the checks used so far, for anyone to run on balafama, with the parity check against the demo.
+- `tests/logic/`: which headings make a list, and how a wall is laid out, checked with PHP alone.
+- `.github/workflows/checks.yml`: on every push, the built files, the version, the budgets and the logic. On a version tag, it publishes the release.
+- No Pest tests: Teme's kit empties the database it runs on, and this workshop keeps no second copy of Teme.
 
 ### 0.5.0: setting up on ingenuary.com, and what that shows
 
@@ -147,32 +136,7 @@ Only changes the owner asked for, or agreed to, belong here. Anything else that 
 | A few words about each sister site | Always shown | Only when added after a bar in the link's label | Teme's menu links have no description |
 | The comment form's website field and privacy line | Always shown | As the site's comment settings say | They are Teme's settings |
 
-## How we work
-
-The rules come from `../../AGENTS.md`, the workshop's, and from Teme's handbook in `balafama/docs/guides/developers/`. In short:
-
-1. **Only this folder.** Never edit Teme or another workshop package. Never edit balafama's `.env` unless the owner asks.
-2. **Only what Teme gives a theme:** the view data and `<x-teme::…>` components in `docs/reference/theme.md`, never Teme's own classes. No Tailwind, no Alpine, no other libraries.
-3. **A gap or a bug in Teme goes on Teme's issue list**, and into `FINDINGS.md`. It is never worked around without saying so.
-4. **A bug in Livery goes on this repository's issues** before it is fixed, so each fix has a record.
-5. **Every change but documentation is a new version**, with its heading in `CHANGELOG.md`, dated dd/MM/yyyy.
-6. **Never run tests on balafama.** Never run `migrate:fresh`, `db:wipe` or the like there.
-7. **Push freely, release only on the owner's yes** (the owner's standing rule, 18/12/2026). Ordinary commits, such as notes, the plan and unreleased work, are pushed to GitHub without asking. A release, which is a tag and a GitHub release, waits for the owner's yes, because a tag is what a site installs.
-
-## How a version is made
-
-1. The issue exists, or this file names the step.
-2. Change the sources: `assets/css/theme.css`, `assets/js/theme.js`, `views/`. Keep the CSS laid out one setting a line; `.oxfmtrc.json` holds the formatter's settings.
-3. Run `node build.mjs`.
-4. Check it:
-   - `php artisan teme:theme:check livery` in `balafama/` passes, within the size budgets;
-   - the browser checks pass on balafama, once 0.4.0 has them;
-   - read the changed pages on a phone and a computer, light and dark, with real content;
-   - the parity check finds no difference that isn't listed under *Deliberate differences*. A change the owner asks for goes in the theme and the demo together, or into that list.
-5. Raise `version` in `teme-theme.json`, add its `CHANGELOG.md` heading, and update this file.
-6. Commit here, with a Conventional Commits message.
-7. Push the commits. Then ask the owner. On their yes: tag `vX.Y.Z`, publish the GitHub release, and check that it installs from the repository.
-8. On ingenuary.com: Themes, then Livery's ⋯ menu, then **Update…**, with the version left empty.
+How to work on Livery, check it and release it is in `AGENTS.md`.
 
 ## Menus on ingenuary.com
 

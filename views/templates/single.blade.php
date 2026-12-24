@@ -69,7 +69,7 @@
                 $count > 0 && count($spaced) >= $count => array_slice($spaced, 0, $count),
                 $count > 0 && count($heads) >= $count => range(0, $count - 1),
                 count($spaced) > 2 => $spaced,
-                $chosen === 'list' => array_keys(array_filter($heads, fn (array $h): bool => preg_match('/^(frequently asked|faqs?\b|conclusion|final (thoughts|verdict)|the bottom line|in summary)/i', $bare($h['text'])) !== 1)),
+                $chosen === 'list' => array_keys(array_filter($heads, fn (array $h): bool => preg_match('/^(frequently asked|faqs?\b|conclusion|final (thoughts|verdict)|the bottom line|in summary|preguntas frecuentes|conclusión|häufige fragen|fazit|perguntas frequentes|conclusão|domande frequenti|conclusioni|questions fréquentes|foire aux questions)/i', $bare($h['text'])) !== 1)),
                 default => [],
             };
         }
@@ -95,9 +95,16 @@
             }
         }
 
+        // The labels a note opens with, in the languages Livery speaks. French puts a space before its colon.
+        $labels = '(?:Key (?:Insight|Point|Takeaway|Fact)|Pro Tip|Quick Tip|Important Note|Common Mistake|Warning|Note)s?'
+            .'|Nota(?: importante)?|Dato (?:clave|curioso)|Punto clave|Consejo(?: práctico| importante| pro)?|Error común|Advertencia'
+            .'|(?:Wichtiger )?Hinweis|Kernaussage|Praxistipp|Tipp|Häufiger Fehler|Wissenswert|Achtung'
+            .'|Dica(?: prática| importante)?|Ponto-chave|Erro comum|Atenção'
+            .'|Punto chiave|Consiglio(?: pratico)?|Errore comune|Attenzione'
+            .'|Point clé|Conseil(?: pratique)?|À noter|Remarque(?: importante)?|Erreur fréquente|Attention';
         // A note's words are one paragraph; what runs on into another block is not a note.
         $block = '(?!</?(?:p|pre|div|section|article|aside|figure|blockquote|details|table|t[dhr]|[uo]l|li|h[1-6])[\s/>])';
-        $body = $odd ? $page->bodyHtml : preg_replace('~<p(?=[\s>])[^>]*><strong>((?:Key (?:Insight|Point|Takeaway|Fact)|Pro Tip|Quick Tip|Important Note|Common Mistake|Warning|Note)s?):?</strong>:?\s*((?:'.$block.'.)*+)</p>~si', '<div class="aside-note"><strong>$1</strong><p>$2</p></div>', $body) ?? $body;
+        $body = $odd ? $page->bodyHtml : preg_replace('~<p(?=[\s>])[^>]*><strong>('.$labels.')(?:'.$gap.':|:?)</strong>:?\s*((?:'.$block.'.)*+)</p>~si', '<div class="aside-note"><strong>$1</strong><p>$2</p></div>', $body) ?? $body;
         if ($items !== []) {
             $before = '(\s*(?:(?:<[^>]+>|\x02\d+\x03)\s*)*)';
             $strip = fn (string $html): string => preg_replace('/^'.$before.'(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '$1', $html) ?? $html;

@@ -69,6 +69,10 @@ $app->booted(function ($app): void {
         }
         (fn () => $this->drawn = ['wall-tiles' => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => null]] + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
     });
+    // The theme's words in another language, on a page asked for with ?words=de. The article stays as it was written.
+    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
+        if (preg_match('/^(es|de|pt_BR|it|fr)$/', $_GET['words'] ?? '') === 1) { $app->setLocale($_GET['words']); }
+    });
     // Made-up menus, set in memory before a page is drawn.
     Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
         $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => $u === '/tag/stroke/', 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n, 'children' => $c];

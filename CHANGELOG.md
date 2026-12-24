@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 - not released yet
+
+- A long web address written out in an article no longer makes the page scroll sideways on phones and tablets.
+- Livery speaks Spanish, German, Brazilian Portuguese, Italian and French. A page in one of them has all of Livery's words in that language, and the footer's three headings too, unless you wrote your own.
+- Notes are recognised by their usual labels in those languages, such as "Dica", "Hinweis" and "Point clé".
+
 ## 0.5.0 - 24/12/2026
 
 - Up to four tiles of your own among the front page's stories, after the first six: a big number, a quick answer, and a diagram readers can move. Add them under Content › Regions, *Tiles among the front page's stories*. An empty place shows nothing.

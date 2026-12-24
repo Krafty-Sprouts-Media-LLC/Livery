@@ -130,8 +130,23 @@ const lost = await page.evaluate(() =>
 );
 ok("the form keeps what Teme's script needs", lost.length === 0, lost);
 
+// ---- a long address in the text
+await page.setViewportSize({ width: 390, height: 844 });
+await page.evaluate(() => {
+    document
+        .querySelector('.text p')
+        .append(' example.com/WIDTHxHEIGHT/BACKGROUND/FOREGROUND/AND-SOMETHING-MORE.format');
+});
+ok(
+    'a long web address breaks rather than widen the page',
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+);
+await page.setViewportSize({ width: 1536, height: 742 });
+
 // ---- search
 await page.click('.find summary');
+// The box takes the cursor a moment after it opens; letters typed sooner are lost.
+await page.waitForFunction(() => document.activeElement?.matches('.find input'));
 await page.keyboard.type('stroke');
 await page.waitForSelector('.find [role=option]', { timeout: 120_000 }).catch(() => {});
 ok('search suggests', (await has('.find [role=option]')) > 0);

@@ -12,7 +12,9 @@
         }
         $links = array_values(array_filter($links, fn (array $item): bool => ($item['url'] ?? null) !== null));
         if ($links !== []) {
-            $columns[] = [trim((string) ($themeSettings["footer_heading_{$n}"] ?? '')), $links];
+            // A heading left as Livery gives it is in the page's language; one the site wrote stays as written.
+            $heading = trim((string) ($themeSettings["footer_heading_{$n}"] ?? ''));
+            $columns[] = [is_string($said = __($heading)) ? $said : $heading, $links];
         }
     }
 @endphp

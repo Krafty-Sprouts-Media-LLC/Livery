@@ -115,6 +115,8 @@
         color: var(--ink);
         font: 450 1rem/1.45 var(--head);
         font-stretch: 92%;
+        /* a web address written out in a sentence breaks rather than widen the page */
+        overflow-wrap: break-word;
     }
     h1,
     h2,
@@ -205,7 +207,6 @@
         font-stretch: var(--wd, 100%);
         letter-spacing: -0.012em;
         line-height: 1.06;
-        overflow-wrap: break-word;
     }
     .sub {
         display: block;

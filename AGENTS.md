@@ -18,6 +18,7 @@ A magazine theme for Teme (`krafty-sprouts/livery`, code `livery`), live on inge
 | `views/partials/` | The pieces: `tile`, `row`, `wall`, `ad`, `columns`, `network`, `paint`, `cut` and the rest. Each opens with a comment saying what it is given |
 | `views/cards/own/` | The cards Livery brings, declared under `cards.provides`. A diagram is drawn there first; `theme.js` moves it by the same sums |
 | `views/components/comment-form.blade.php` | Core's comment form laid out Livery's way, against its contract 1. Keep the field names, the ids and every `data-teme-*` |
+| `lang/` | Livery's words in other languages, only those Teme's own `lang/` lacks. A new word in a template goes in every file |
 | `assets/css/theme.css`, `assets/js/theme.js` | The sources |
 | `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
 | `tests/` | The checks, below |
@@ -47,6 +48,7 @@ node build.mjs                                  # after any change to assets/
 
 ```bash
 php tests/logic/run.php                         # lists and walls; needs only PHP
+php tests/logic/words.php                       # the languages have the same words, and none is missing
 php tests/logic/markup.php                      # unusual markup in an article is left as it came
 php tests/logic/markup-random.php               # and hostile text can't use the restyling; needs PHP 8.4
 node tests/version.mjs                          # one version, within Teme's budgets
@@ -64,6 +66,7 @@ And from `balafama/`: `php artisan teme:theme:check livery`.
 | `ads` | The four places filled and empty |
 | `tiles` | The front page's own tiles: their place, no holes, the diagrams moving and back, no script |
 | `walls` | No holes, for 1 to 24 stories, with and without the row of tiles |
+| `languages` | Pages in German and French, with no word left in English; the sweep measures how they fit |
 | `parity` | The theme against the demo, 55 parts at three widths |
 
 They need Chrome and balafama's database. The preview they start is read-only, wears Livery in its own memory only, and stops when they end. Run them one at a time: this computer runs short of memory. A page that takes minutes means the computer is busy, not that the theme is broken.

@@ -37,6 +37,12 @@ export const pages = {
     articleAds: '/prostatitis/?ads=1',
     missingAds: '/no-such-page/?ads=1',
     topics: '/tag/stroke/?topics=1',
+    articleDe: '/prostatitis/?words=de',
+    articleFr: '/prostatitis/?words=fr',
+    listDe: '/the-15-most-popular-vegan-protein-sources/?words=de',
+    frontDe: '/?tiles=1&words=de',
+    topicsFr: '/tag/stroke/?topics=up&words=fr',
+    missingDe: '/no-such-page/?words=de',
 };
 const byAddress = Object.fromEntries(Object.entries(pages).map(([name, path]) => [path, name]));
 

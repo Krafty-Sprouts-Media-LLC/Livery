@@ -20,6 +20,10 @@ $restyled = [
     'a number behind a comment' => [str_replace('2. ', '<!-- x -->2. ', $list), '<span><!-- x -->Audi</span></h2>'],
 ];
 
+foreach (['Nota importante:', 'Wichtiger Hinweis:', 'Dica:', 'Punto chiave:', 'Point clé :', "Point clé\u{00A0}:"] as $label) {
+    $restyled["a note in another language, {$label}"] = ["<p><strong>{$label}</strong> Rest.</p>", '<div class="aside-note"><strong>'.trim($label, " :\u{00A0}").'</strong><p>Rest.</p></div>'];
+}
+
 // Left alone: the whole text comes out as it went in.
 $alone = [
     'a note in a picture\'s words' => '<img alt="<p><strong>Note:</strong> '.$live.'</p>">',

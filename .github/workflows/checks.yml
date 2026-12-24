@@ -42,6 +42,9 @@ jobs:
             - name: Lists and walls
               run: php tests/logic/run.php
 
+            - name: Every language has every word
+              run: php tests/logic/words.php
+
             - name: Only plain markup is restyled
               run: |
                   php tests/logic/markup.php

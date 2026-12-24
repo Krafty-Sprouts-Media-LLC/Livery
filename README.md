@@ -20,6 +20,8 @@ It was designed for [Ingenuary](https://ingenuary.com/), a magazine about vehicl
    - **Follow icons**: links to your social pages and your feed. Each is drawn as its icon.
 4. Under **Settings › Design**, give your main categories a paint, under *Paint*. Any other category gets one by itself, and always the same one. The publisher's name on the line above the bar and the three footer headings are there too.
 
+Languages: English, Spanish, German, Brazilian Portuguese, Italian and French. Each page shows Livery's words in its own language.
+
 Regions, under **Content › Regions**: *Tiles among the front page's stories*, up to four of Livery's own cards, found in Add card: **Big number**, **Quick answer** and **Moving diagram**; *Front page, under the wall*; *After the article*; and *Footer, such as a newsletter*.
 
 ## Ads

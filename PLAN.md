@@ -15,6 +15,8 @@ Last updated: 24/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
+| [#15](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/15) | A long web address makes the page scroll sideways | 0.6.0, built, waits for its release |
+| [#14](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/14) | Livery's words in five languages | 0.6.0, built, waits for its release |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
@@ -86,20 +88,26 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - They stand among the stories, after the first six, as in the demo, in a region of their own: `wall-tiles`. The plan had said under the wall. They share one row there; the demo has its number beside the lead story.
 - Two diagrams, both from the demo. A new one needs a drawing and its sums, so it comes with a version of Livery.
 
-### 0.6.0: setting up on ingenuary.com, and what that shows
+### 0.6.0: five languages, and long web addresses (built 24/12/2026, not released)
+
+- [#15](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/15): a long web address no longer widens the page. Found by reading ingenuary.com's own pages at three sizes; nothing else was wrong there.
+- [#14](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/14): Livery's own words in the five languages, the footer's headings and the labels of notes. German and French were checked on every kind of page. The translations were written with Livery and no native speaker has read them.
+- The articles, menus and categories in each language are the site's own work, in Teme.
+
+### Next: setting up on ingenuary.com, and what that shows
 
 - Choose the menus and the category paints on ingenuary.com, from the README's steps.
 - Read the site on a phone and a computer, light and dark, and file what is wrong.
 - Fix what that finds.
 
-### 0.7.0: photo colours
+### When Teme allows it: photo colours
 
 When Teme gives a template a picture's colour (teme#1215), mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know. Until then this step waits.
 
 ### Later, as projects of their own
 
-- **Gadgets:** the starting grid and the device pages need device records. Those come from rebuilding the IDB plugin for Teme, which is its own project. Livery then draws its records.
-- **Teme's directory:** listing Livery so any Teme site can find it under Add theme. Needs icon and screenshots, and passing the directory's checks.
+- **Gadgets,** later (the owner, 24/12/2026): the starting grid and the device pages need device records. Those come from rebuilding the IDB plugin for Teme, which is its own project. Livery then draws its records.
+- Listing Livery in Teme's directory is not needed (the owner, 24/12/2026).
 
 ## The Krafty Sprouts Media line
 
@@ -118,7 +126,7 @@ What Livery has to do:
 
 **The languages, chosen by the owner (18/12/2026):** Spanish, German, Brazilian Portuguese, Italian and French. All five use the Latin script, so Livery's fonts cover them as they are; none needs right-to-left. The research behind the choice is `Demo/ingeuary/reports/Languages for Ingenuary.md`. The suggestion was to add them one or two at a time, Spanish and German first, so every translation is checked before it goes live.
 
-What this means for Livery when the first one starts: a `lang/xx.json` for each of the five; the language switcher in a menu; a check of each kind of page in the longest of them, German and French, whose text runs 15 to 35% longer than English, so buttons, the bar and the tiles must still fit; and a page of each language in the demo.
+Livery's part is done in 0.6.0: a `lang/xx.json` for each of the five, checked on each kind of page in German and French, whose words are the longest. When the first language starts, add the language switcher to a menu, and check its real pages.
 
 ## Logo and favicon
 

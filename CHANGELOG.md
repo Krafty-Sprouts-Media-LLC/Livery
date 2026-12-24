@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 - not released yet
+## 0.3.1 - 24/12/2026
 
 - Notes, numbered headings and the cut of a heading are drawn only from plainly written text. Anything unusual in an article, such as markup a plugin adds, is shown exactly as Teme gives it. Ordinary articles look the same as before.
 - A code sample that opens with a label such as "Note:" is no longer taken for a note.

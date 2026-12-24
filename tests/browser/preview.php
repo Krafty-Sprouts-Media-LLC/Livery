@@ -53,6 +53,22 @@ $app->booted(function ($app): void {
         }
         (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
     });
+    // Made-up tiles on the front page, asked for with ?tiles, drawn by core from what an editor would have saved. In memory only.
+    $filling = false;
+    Illuminate\Support\Facades\View::creator('theme::templates.latest', function () use ($app, &$filling): void {
+        if (! isset($_GET['tiles']) || $filling) { return; }
+        $filling = true;
+        $node = $app->make(App\Domain\Cards\Theme\ThemeCardNode::class);
+        $context = new App\Domain\Cards\RenderContext($app->make(App\Domain\Cards\LinkResolver::class));
+        $story = ['title' => 'Why airplane wings bend', 'address' => 'hemiplegia/'];
+        $html = '';
+        foreach (['number' => ['number' => '7.6', 'unit' => 'm', 'sentence' => 'is how far Boeing bent a 787 wingtip upward in its load test.'] + $story, 'answer' => ['question' => 'Why not give a turbine four blades?', 'answer' => 'A fourth blade adds cost and weight for decades and catches only a little more energy.'], 'diagram' => $story, 'diagram ' => ['diagram' => 'nose', 'paint' => 'teal'] + $story] as $card => $values) {
+            $attrs = ['id' => str_repeat('0', 26), 'card' => 'livery:'.trim($card), 'values' => $values];
+            $node->validate($attrs);
+            $html .= $node->renderHtml($attrs, $context);
+        }
+        (fn () => $this->drawn = ['wall-tiles' => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => null]] + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
+    });
     // Made-up menus, set in memory before a page is drawn.
     Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
         $link = fn (string $l, string $u, array $c = [], ?string $n = null): array => ['label' => $l, 'url' => $u, 'current' => $u === '/tag/stroke/', 'opensNewTab' => $n !== null, 'heading' => false, 'network' => $n, 'children' => $c];

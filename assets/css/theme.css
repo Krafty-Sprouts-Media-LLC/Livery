@@ -608,7 +608,10 @@
         grid-template-columns: repeat(12, minmax(0, 1fr));
         grid-auto-rows: minmax(clamp(210px, 17.5cqi, 330px), auto);
     }
-    .wall > :not(.tile, .ad-tile) {
+    .tiles {
+        grid-column: 1 / -1;
+    }
+    .wall > :not(.tile, .ad-tile, .tiles) {
         grid-column: 1 / -1;
         padding: 24px var(--gut);
     }
@@ -796,6 +799,154 @@
     }
     .tile.plain .panel::before {
         display: none;
+    }
+    /* The editor's own tiles, in a row of their own that they share out: none leaves a hole, however many there are.
+       A diagram takes twice the width and height of the others. */
+    .tiles > .teme-region {
+        display: flex;
+        flex-wrap: wrap;
+        height: 100%;
+    }
+    .card-theme {
+        display: flex;
+        flex: 1 1 300px;
+        min-width: 0;
+    }
+    .card-theme-diagram {
+        flex: 2 1 600px;
+    }
+    .card-theme > .tile {
+        flex: 1;
+        min-height: clamp(210px, 17.5cqi, 330px);
+    }
+    .card-theme > .moving {
+        min-height: calc(2 * clamp(210px, 17.5cqi, 330px));
+    }
+    /* one diagram and two or three short tiles: the short ones stack beside it, as tall together as it is */
+    @container page (min-width: 1081px) {
+        .tiles
+            > .teme-region:has(> :nth-child(3)):has(> .card-theme-diagram):not(
+                :has(> .card-theme-diagram ~ .card-theme-diagram)
+            ) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            > .card-theme-diagram {
+                grid-area: 1 / 2 / span 2;
+            }
+            > .card-theme-diagram:first-child {
+                grid-column: 1;
+            }
+            &:has(> :nth-child(4)) > .card-theme-diagram {
+                grid-row: 1 / span 3;
+            }
+            &:has(> :nth-child(4)) > .card-theme > :not(.moving) {
+                min-height: 190px;
+            }
+        }
+    }
+    .figure .panel {
+        width: 100%;
+        gap: 4px;
+    }
+    .figure b {
+        display: block;
+        font: 800 clamp(4rem, 24cqi, 7.6rem)/0.82 var(--head);
+        font-stretch: 112%;
+        letter-spacing: -0.04em;
+    }
+    .figure small {
+        font-size: 0.36em;
+        letter-spacing: 0;
+        margin-inline-start: 0.12em;
+    }
+    .figure p:not(.big) {
+        margin-top: 10px;
+        max-width: 30ch;
+    }
+    .tile.figure :is(h2, h3) {
+        font-size: 1.0625rem;
+        margin-top: auto;
+    }
+    .tile.figure :is(h2, h3) a {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+    }
+    .ask {
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        padding: clamp(18px, 1.7vw, 30px);
+        background: var(--soft);
+        color: var(--ink);
+    }
+    .ask :is(h2, h3),
+    .ask .mid {
+        font-size: clamp(1.3rem, 7cqi, 1.8rem);
+    }
+    .moving {
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(18px, 1.7vw, 30px);
+    }
+    .tile.moving .go {
+        font: 650 1rem/1.45 var(--head);
+        font-stretch: 92%;
+        min-height: 30px;
+    }
+    .go a {
+        text-underline-offset: 4px;
+    }
+    .diagram {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        flex: 1;
+    }
+    .canvas {
+        flex: 1;
+        display: grid;
+        align-items: center;
+    }
+    .tile .diagram :is(h2, h3) {
+        font-size: clamp(1.6rem, 4.6cqi, 2.6rem);
+    }
+    .tile .diagram p {
+        font-size: 1.1875rem;
+    }
+    .diagram svg {
+        display: block;
+        width: 100%;
+        max-height: 330px;
+        overflow: hidden;
+    }
+    .diagram .a {
+        fill: var(--on);
+    }
+    .diagram .b {
+        fill: color-mix(in srgb, var(--on) 34%, var(--p));
+    }
+    .diagram .paper {
+        fill: var(--p);
+    }
+    .diagram .track {
+        fill: color-mix(in srgb, var(--on) 22%, var(--p));
+    }
+    .diagram .hot {
+        fill: #ff7a2f;
+    }
+    .diagram label:not([hidden]) {
+        display: grid;
+        gap: 4px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+    }
+    .diagram input {
+        width: 100%;
+        height: 44px;
+        margin: 0;
+        accent-color: currentColor;
+        cursor: pointer;
     }
 
     /* ==========================================================================
@@ -1873,6 +2024,9 @@
         }
         .tile.plain {
             min-height: 200px;
+        }
+        .card-theme > :is(.figure, .ask) {
+            min-height: 240px;
         }
         .side {
             flex-direction: column-reverse;

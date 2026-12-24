@@ -2,6 +2,7 @@
     The paint a story wears, as custom properties for a style attribute, given its primary category ($kicker) or null:
     the panel, its lettering, an accent and a tint for light pages, and the same for dark ones. A category the site gave
     a paint to wears that one, with the categories under it; any other gets one from its address, always the same.
+    Or, given $wear, the paint of that name.
     Every pair was mixed so its lettering reads at 7:1 or better.
     When core can say a picture's own colour (temecms/teme#1215), it is mixed here.
 --}}
@@ -17,9 +18,9 @@
         'yellow' => ['#efbd24', '#10131a', '#614900', '#f8f0db', '#e2c06d', '#2c2001'],
     ];
     $address = rtrim((string) parse_url($kicker->url ?? '', PHP_URL_PATH), '/').'/';
-    $paint = null;
+    $paint = $paints[$wear ?? ''] ?? null;
     $closest = 0;
-    foreach (range(1, 5) as $n) {
+    foreach ($paint === null ? range(1, 5) : [] as $n) {
         $topic = $themeSettings["paint_topic_{$n}"] ?? null;
         $under = is_object($topic) ? rtrim((string) parse_url($topic->url, PHP_URL_PATH), '/').'/' : '';
         if (strlen($under) > max(1, $closest) && str_starts_with($address, $under)) {

@@ -15,6 +15,7 @@ Last updated: 24/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
+| [#13](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/13) | The front page's extra tiles | 0.5.0, built, waits for its release |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
@@ -80,23 +81,21 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - The parity check found its first bug on its first run, and 0.3.0 fixes it: headings inside an article were never cut to fit ([#11](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/11)).
 - No Pest tests: Teme's kit empties the database it runs on, and this workshop keeps no second copy of Teme.
 
-### 0.5.0: setting up on ingenuary.com, and what that shows
+### 0.5.0: the front page's extra tiles (built 24/12/2026, not released)
+
+- [#13](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/13): a big number with its sentence, a quick answer, and a diagram a reader can move, each a card an editor adds. It was planned as 0.7.0 and went first; the two after it moved up by one.
+- They stand among the stories, after the first six, as in the demo, in a region of their own: `wall-tiles`. The plan had said under the wall. They share one row there; the demo has its number beside the lead story.
+- Two diagrams, both from the demo. A new one needs a drawing and its sums, so it comes with a version of Livery.
+
+### 0.6.0: setting up on ingenuary.com, and what that shows
 
 - Choose the menus and the category paints on ingenuary.com, from the README's steps.
 - Read the site on a phone and a computer, light and dark, and file what is wrong.
 - Fix what that finds.
 
-### 0.6.0: photo colours
+### 0.7.0: photo colours
 
-When Teme gives a template a picture's colour (teme#1215), mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know. Until then this step waits, and 0.7.0 may go first.
-
-### 0.7.0: the front page's extra tiles
-
-The tiles the demo had and 0.1 left out, each as a card an editor places in the *Front page, under the wall* region:
-
-- a big number with its sentence, linking to its story;
-- a quick answer: a question and a short reply;
-- a moving diagram, if Teme lets a theme's card carry the little script it needs. Check that before starting.
+When Teme gives a template a picture's colour (teme#1215), mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know. Until then this step waits.
 
 ### Later, as projects of their own
 
@@ -138,7 +137,7 @@ Only changes the owner asked for, or agreed to, belong here. Anything else that 
 |---|---|---|---|
 | Colours | Mixed from each photo | From the category, until teme#1215 | Teme can't give a template a picture's colour yet |
 | Gadgets section and starting grid | Shown | Not yet | Needs IDB rebuilt for Teme |
-| Big number, quick answer and diagram tiles | On the wall | Not yet | Planned for 0.7.0 |
+| Big number, quick answer and diagram tiles | Set by hand at places on the wall | Together, after the first six stories | An editor adds any one to four of them |
 | A few words about each sister site | Always shown | Only when added after a bar in the link's label | Teme's menu links have no description |
 | The comment form's website field and privacy line | Always shown | As the site's comment settings say | They are Teme's settings |
 

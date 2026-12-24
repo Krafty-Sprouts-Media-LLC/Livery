@@ -2,7 +2,7 @@
     "manifest": 1,
     "code": "livery",
     "name": "Livery",
-    "version": "0.3.1",
+    "version": "0.5.0",
     "description": "A magazine theme where every story wears its own paint: an edge-to-edge front page, and articles whose colour runs down the page as their contents list.",
     "author": "Krafty Sprouts Media, LLC",
     "author_url": "https://kraftysprouts.com",
@@ -54,6 +54,7 @@
         "social": "Follow icons"
     },
     "regions": {
+        "wall-tiles": { "label": "Tiles among the front page's stories", "cards": ["number", "answer", "diagram"], "max": 4 },
         "front-page": { "label": "Front page, under the wall", "max": 8 },
         "after-content": { "label": "After the article", "max": 5 },
         "footer": { "label": "Footer, such as a newsletter", "max": 3 },
@@ -89,7 +90,47 @@
         "entries": ["assets/css/theme.css", "assets/js/theme.js"]
     },
     "composers": [],
-    "cards": { "replaces": [] },
+    "cards": {
+        "replaces": [],
+        "provides": {
+            "number": {
+                "label": "Big number",
+                "description": "A number, what it is, and the story it comes from.",
+                "icon": "hash",
+                "keywords": ["figure", "statistic", "fact"],
+                "fields": [
+                    { "key": "number", "type": "text", "label": "Number", "default": "" },
+                    { "key": "unit", "type": "text", "label": "Unit", "description": "Shown small beside it, such as % or km.", "default": "" },
+                    { "key": "sentence", "type": "text", "label": "What it is", "default": "" },
+                    { "key": "title", "type": "text", "label": "The story's title", "default": "" },
+                    { "key": "address", "type": "text", "label": "The story's address", "description": "The part after the site's name, such as /how-wings-bend/.", "default": "" },
+                    { "key": "paint", "type": "select", "label": "Paint", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "sky": "Sky", "orange": "Orange", "graphite": "Graphite", "green": "Racing green", "yellow": "Yellow" }, "default": "navy" }
+                ]
+            },
+            "answer": {
+                "label": "Quick answer",
+                "description": "A question and its short answer.",
+                "icon": "message-circle-question",
+                "keywords": ["question", "faq", "ask"],
+                "fields": [
+                    { "key": "question", "type": "text", "label": "Question", "default": "" },
+                    { "key": "answer", "type": "textarea", "label": "Answer", "description": "A sentence or two.", "default": "" }
+                ]
+            },
+            "diagram": {
+                "label": "Moving diagram",
+                "description": "A drawing readers move with a slider, and the story it explains.",
+                "icon": "sliders-horizontal",
+                "keywords": ["slider", "explainer", "interactive"],
+                "fields": [
+                    { "key": "diagram", "type": "select", "label": "Diagram", "options": { "balance": "Where a car's weight sits", "nose": "A train's nose in a tunnel" }, "default": "balance" },
+                    { "key": "title", "type": "text", "label": "The story's title", "default": "" },
+                    { "key": "address", "type": "text", "label": "The story's address", "description": "The part after the site's name, such as /how-wings-bend/.", "default": "" },
+                    { "key": "paint", "type": "select", "label": "Paint", "description": "Only those the orange parts stand out on.", "options": { "oxblood": "Oxblood", "navy": "Navy", "teal": "Teal", "graphite": "Graphite", "green": "Racing green" }, "default": "graphite" }
+                ]
+            }
+        }
+    },
     "overrides": { "comment-form": { "contract": 1 } },
     "speculation": true
 }

@@ -16,6 +16,7 @@ A magazine theme for Teme (`krafty-sprouts/livery`, code `livery`), live on inge
 | `views/layouts/base.blade.php` | Every page's frame |
 | `views/templates/` | One file for each kind of page |
 | `views/partials/` | The pieces: `tile`, `row`, `wall`, `ad`, `columns`, `network`, `paint`, `cut` and the rest. Each opens with a comment saying what it is given |
+| `views/cards/own/` | The cards Livery brings, declared under `cards.provides`. A diagram is drawn there first; `theme.js` moves it by the same sums |
 | `views/components/comment-form.blade.php` | Core's comment form laid out Livery's way, against its contract 1. Keep the field names, the ids and every `data-teme-*` |
 | `assets/css/theme.css`, `assets/js/theme.js` | The sources |
 | `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
@@ -61,8 +62,9 @@ And from `balafama/`: `php artisan teme:theme:check livery`.
 | `sweep` | Every kind of page at seven widths and schemes: contrast, small words, cut-off titles, small targets, sideways scrolling |
 | `behaviour` | Menus, the light and dark button, the contents list, search, the comment form, phones, no script |
 | `ads` | The four places filled and empty |
-| `walls` | No holes, for 1 to 24 stories |
-| `parity` | The theme against the demo, about 45 parts at three widths |
+| `tiles` | The front page's own tiles: their place, no holes, the diagrams moving and back, no script |
+| `walls` | No holes, for 1 to 24 stories, with and without the row of tiles |
+| `parity` | The theme against the demo, 55 parts at three widths |
 
 They need Chrome and balafama's database. The preview they start is read-only, wears Livery in its own memory only, and stops when they end. Run them one at a time: this computer runs short of memory. A page that takes minutes means the computer is busy, not that the theme is broken.
 

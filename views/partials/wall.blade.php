@@ -3,7 +3,8 @@
     $ad, whether the wall may hold the front page's ad. Rows of three, of a wide and a narrow one, and of four take
     turns; whatever is left at the end shares its row evenly. A listing's own plugins' lines take a full row of their
     own after a finished one. The ad takes one tile of the wall, wide enough for it and past the first two rows where
-    there are that many; no story is left out for it.
+    there are that many; no story is left out for it. With $tiles, the editor's own tiles take a full row after the first
+    two, or the end of a shorter wall. That row fills its width by itself, whatever it holds.
 --}}
 @php
     $rows = [
@@ -61,17 +62,31 @@
     if (count($halves) % 2 === 1) {
         $plan[end($halves)][1] .= ' odd';
     }
+    // Only a wall with a lead ends a row at its sixth tile.
+    $break = $lead && count($plan) > 6 ? 6 : null;
+    $row = '';
 @endphp
+@if ($tiles ?? false)
+    @regionHasContent('wall-tiles')
+        @php(ob_start())
+        <div class="tiles"><x-teme::region name="wall-tiles" /></div>
+        @php($row = (string) ob_get_clean())
+    @endregionHasContent
+@endif
 <div class="wall">
     @foreach ($items as $item)
         @if ($spot === $loop->index)
+            @if ($spot === $break){!! $row !!}@endif
             <div class="ad-tile {{ $plan[$spot][1] }}">@include('theme::partials.ad', ['region' => 'ad-wall'])</div>
         @endif
         @php($at = $loop->index + ($spot !== null && $loop->index >= $spot ? 1 : 0))
+        @if ($at === $break){!! $row !!}@endif
         @include('theme::partials.tile', ['item' => $item, 'shape' => $plan[$at][0], 'span' => $plan[$at][1], 'priority' => $lead && $loop->first])
         <x-teme::between-items :after="$loop->iteration" :last="$loop->last" />
     @endforeach
     @if ($spot === count($items))
+        @if ($spot === $break){!! $row !!}@endif
         <div class="ad-tile {{ $plan[$spot][1] }}">@include('theme::partials.ad', ['region' => 'ad-wall'])</div>
     @endif
+    @if ($break === null){!! $row !!}@endif
 </div>

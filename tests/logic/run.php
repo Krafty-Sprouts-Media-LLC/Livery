@@ -36,7 +36,7 @@ $layout = function (int $stories, bool $lead, bool $withAd) use ($first, $ad, $l
     $items = array_fill(0, $stories, null);
     eval($first.($withAd ? $ad : '').$last);
 
-    return ['stories' => $stories, 'lead' => $lead, 'ad' => $spot, 'tiles' => $plan];
+    return ['stories' => $stories, 'lead' => $lead, 'ad' => $spot, 'break' => $break, 'tiles' => $plan];
 };
 $walls = [];
 foreach ([true, false] as $lead) {
@@ -53,6 +53,17 @@ if (in_array('--walls', $argv, true)) {
 $ok('every story has a tile, and the ad one more', array_filter($walls, fn (array $w): bool => count($w['tiles']) !== $w['stories'] + ($w['ad'] === null ? 0 : 1)) === []);
 $ok('the ad is always placed, in a tile wide enough for it', array_filter($walls, fn (array $w): bool => $w['ad'] !== null && str_starts_with($w['tiles'][$w['ad']][1] ?? 'w3', 'w3')) === []);
 $ok('the ad never leads', array_filter($walls, fn (array $w): bool => $w['ad'] === 0) === []);
+
+// ---- the address an editor types on a tile
+[$link] = $blocks('partials/story-link.blade.php', 1);
+foreach (['/how-wings-bend/' => '/how-wings-bend/', ' how-wings-bend/ ' => '/how-wings-bend/', 'https://example.com/x/' => 'https://example.com/x/', '' => '', 'javascript:alert(1)' => '', '//example.com' => '', '/\\example.com' => ''] as $typed => $want) {
+    $got = (function (string $address) use ($link): string {
+        eval($link);
+
+        return $to;
+    })((string) $typed);
+    $ok('address: '.json_encode((string) $typed, JSON_UNESCAPED_SLASHES), $got === $want, $got);
+}
 
 // ---- lists
 [$parts] = $blocks('templates/single.blade.php', 1);

@@ -8,6 +8,7 @@ const LETTERS = ['fontFamily', 'fontSize', 'fontWeight', 'fontStretch', 'lineHei
 const PADDING = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
 const COLOUR = ['color', 'backgroundColor'];
 
+// The big number grows with its tile, so its size is left out.
 // name, [theme page, selector], [demo page, selector], what is compared. `cut` letters both titles alike first, since each
 // is fitted to its own length.
 const PARTS = [
@@ -129,6 +130,25 @@ const PARTS = [
         [STORY, 'footer .follow-us a'],
         ['width', 'height', 'color'],
     ],
+    [
+        'big number',
+        ['frontTiles', '.figure b'],
+        ['#/', '.figure b'],
+        [...LETTERS.filter((k) => !['fontSize', 'lineHeight', 'letterSpacing'].includes(k))],
+    ],
+    [
+        'big number, its words',
+        ['frontTiles', '.figure p:not(.big)'],
+        ['#/', '.figure p'],
+        [...LETTERS, 'maxWidth'],
+    ],
+    ['big number, title', ['frontTiles', '.figure h2'], ['#/', '.figure h3'], LETTERS, 'brief'],
+    ['quick answer', ['frontTiles', '.ask'], ['#/', '.ask'], [...PADDING, ...COLOUR]],
+    ['quick answer, its words', ['frontTiles', '.ask p'], ['#/', '.ask p'], LETTERS],
+    ['diagram', ['frontTiles', '.moving'], ['#/', '.moving'], PADDING],
+    ['diagram, sentence', ['frontTiles', '.diagram > p'], ['#/', '.diagram > p'], LETTERS],
+    ['diagram, slider', ['frontTiles', '.diagram label'], ['#/', '.diagram label'], LETTERS],
+    ['diagram, story', ['frontTiles', '.go a'], ['#/', '.moving > a'], LETTERS],
     ['top ad', ['articleAds', '.ad-top .ad-space'], [STORY, '.place-A > div'], ['width', 'height']],
     [
         'ad beside the article',

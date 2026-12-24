@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 - not released yet
+
+- Up to four tiles of your own among the front page's stories, after the first six: a big number, a quick answer, and a diagram readers can move. Add them under Content › Regions, *Tiles among the front page's stories*. An empty place shows nothing.
+- The moving diagram has two drawings so far: where a car's weight sits, and a train's nose in a tunnel.
+
 ## 0.3.1 - 24/12/2026
 
 - Notes, numbered headings and the cut of a heading are drawn only from plainly written text. Anything unusual in an article, such as markup a plugin adds, is shown exactly as Teme gives it. Ordinary articles look the same as before.

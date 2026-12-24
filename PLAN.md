@@ -6,7 +6,7 @@ Last updated: 24/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.3.1 is the newest release and waits to be installed there.
+- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.5.0 is the newest release and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 
 ## Open issues
@@ -15,7 +15,6 @@ Last updated: 24/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#13](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/13) | The front page's extra tiles | 0.5.0, built, waits for its release |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
@@ -81,7 +80,7 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - The parity check found its first bug on its first run, and 0.3.0 fixes it: headings inside an article were never cut to fit ([#11](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/11)).
 - No Pest tests: Teme's kit empties the database it runs on, and this workshop keeps no second copy of Teme.
 
-### 0.5.0: the front page's extra tiles (built 24/12/2026, not released)
+### 0.5.0: the front page's extra tiles (released 24/12/2026)
 
 - [#13](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/13): a big number with its sentence, a quick answer, and a diagram a reader can move, each a card an editor adds. It was planned as 0.7.0 and went first; the two after it moved up by one.
 - They stand among the stories, after the first six, as in the demo, in a region of their own: `wall-tiles`. The plan had said under the wall. They share one row there; the demo has its number beside the lead story.

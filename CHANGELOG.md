@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 - not released yet
+## 0.3.0 - 24/12/2026
 
 - Four places for ads, under *Ad placements* in Content › Regions: above the bar, a tile on the front page, beside the article, and above the footer. They take any network's ad, hold its space before it arrives, and carry the word Advertisement. An empty place shows nothing.
 - The place beside the article is for computers only. Phones and tablets never load it.

@@ -2,11 +2,11 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 23/12/2026.
+Last updated: 24/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.2.1 is released and waits to be installed there.
+- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.3.0 is the newest release and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 
 ## Open issues
@@ -40,7 +40,7 @@ It was planned as 0.1.3. It adds features and replaces the Footer columns place,
 - #10: a typed number followed only by a space is taken off when the list starts at 1 and more than half its items are numbered. Any other number stays, such as a year or "4 Runner".
 - #7: no reading time on tiles or articles, in the theme and the demo.
 
-### 0.3.0: places for display ads (built, waiting for the owner's yes to release)
+### 0.3.0: places for display ads (released 24/12/2026)
 
 Built 23/12/2026: A, C on the front page, E and G, as the regions `ad-top`, `ad-wall`, `ad-beside` and `ad-bottom`. Decided while building:
 

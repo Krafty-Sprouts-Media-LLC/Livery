@@ -46,6 +46,8 @@ node build.mjs                                  # after any change to assets/
 
 ```bash
 php tests/logic/run.php                         # lists and walls; needs only PHP
+php tests/logic/markup.php                      # unusual markup in an article is left as it came
+php tests/logic/markup-random.php               # and hostile text can't use the restyling; needs PHP 8.4
 node tests/version.mjs                          # one version, within Teme's budgets
 node tests/browser/run.mjs                      # everything below, on balafama's real pages
 node tests/browser/run.mjs ads parity           # only those
@@ -66,7 +68,7 @@ They need Chrome and balafama's database. The preview they start is read-only, w
 
 A new kind of page goes in `pages` in `tests/browser/lib.mjs`, and a new kind of heading in `tests/logic/numbers.json`. Look at the changed pages yourself too, on a phone and a computer, light and dark: the checks measure, they don't see.
 
-GitHub runs the first two checks, and that the built files match their sources, on every push.
+GitHub runs everything above but the browser checks, and that the built files match their sources, on every push.
 
 ## Release it
 

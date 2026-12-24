@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - not released yet
+
+- Notes, numbered headings and the cut of a heading are drawn only from plainly written text. Anything unusual in an article, such as markup a plugin adds, is shown exactly as Teme gives it. Ordinary articles look the same as before.
+- A code sample that opens with a label such as "Note:" is no longer taken for a note.
+
 ## 0.3.0 - 24/12/2026
 
 - Four places for ads, under *Ad placements* in Content › Regions: above the bar, a tile on the front page, beside the article, and above the footer. They take any network's ad, hold its space before it arrives, and carry the word Advertisement. An empty place shows nothing.

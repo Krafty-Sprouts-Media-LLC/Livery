@@ -42,6 +42,11 @@ jobs:
             - name: Lists and walls
               run: php tests/logic/run.php
 
+            - name: Only plain markup is restyled
+              run: |
+                  php tests/logic/markup.php
+                  php tests/logic/markup-random.php 50000
+
             - name: Scripts parse
               run: for f in assets/js/*.js tests/browser/*.mjs; do node --check "$f"; done
 

@@ -6,18 +6,49 @@
     1, 2, 3, or, when the title gives a count, the first that many. And a labelled note, such as "Key Insight:".
     A site may overrule the first with a select field on the type whose handle is "layout" and whose choice reads
     List or Article.
+
+    Only plainly written markup is restyled. After any change to how the text is read, run tests/logic/markup.php and
+    tests/logic/markup-random.php.
 --}}
 @extends('theme::layouts.base')
 
 @section('main')
     @php
+        // Only tags written the plain, normal way may be restyled. Comments, scripts, drawings and the like, and a tag with
+        // a < or > inside an attribute, are set aside, with a marker in their place, and put back as they were. An article
+        // with anything written oddly, or holding a control character, is shown exactly as it came, and is no list.
+        $s = '[\t\n\f\r ]';
+        $attribute = '(?:'.$s.'++[^\t\n\f\r "\'<>=/]++(?:'.$s.'*+='.$s.'*+(?:"[^"%1$s]*+"|\'[^\'%1$s]*+\'|[^\t\n\f\r "\'<>=`]++))?+)*+'.$s.'*+/?+>';
+        [$anyTag, $plainTag] = [sprintf($attribute, ''), sprintf($attribute, '<>')];
+        $raw = 'script|style|textarea|title|iframe|xmp|noembed|noframes|plaintext';
+        $own = 'svg|math|noscript';
+        [$aside, $odd] = [[], false];
+        $body = preg_match('/[\x00-\x08\x0B\x0E-\x1F]/', $page->bodyHtml) !== 0 ? null : preg_replace_callback(
+            '~<!--(?!-?>)(?:(?!--!?>).)*+-->'
+            .'|<('.$raw.')\b'.$anyTag.'(?:(?!</\1|<!--).)*+</\1'.$s.'*+>'
+            .'|<('.$own.')\b'.$plainTag.'(?:[^<]++|</?(?!(?:'.$raw.'|'.$own.')\b)[a-z][a-z0-9:-]*+'.$plainTag.')*+</\2'.$s.'*+>'
+            .'|(?<tag></?(?!(?:'.$raw.'|'.$own.')\b)[a-z][a-z0-9:-]*+'.$anyTag.')'
+            .'|(?<odd><[a-z/!?])~is',
+            function (array $m) use (&$aside, &$odd): string {
+                $odd = $odd || ($m['odd'] ?? '') !== '';
+                if (($m['tag'] ?? '') !== '' && strpbrk(substr($m[0], 1, -1), '<>') === false) {
+                    return $m[0];
+                }
+                $aside[] = $m[0];
+
+                return "\x02".(count($aside) - 1)."\x03";
+            },
+            $page->bodyHtml,
+        );
+        $odd = $odd || $body === null;
+
         $heads = array_values(array_filter($page->headings, fn (array $h): bool => $h['level'] === 2));
         $bare = fn (string $words): string => (string) preg_replace('/^\s*(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '', $words);
         $gap = '(?:\s|\xC2\xA0|&nbsp;)+';
         $chosen = mb_strtolower(trim((string) ($page->field('layout')?->text ?? '')));
         $items = [];
 
-        if (($themeSettings['number_lists'] ?? true) && $chosen !== 'article') {
+        if (($themeSettings['number_lists'] ?? true) && $chosen !== 'article' && ! $odd) {
             $run = function (string $after) use ($heads): array {
                 $found = [];
                 foreach ($heads as $i => $head) {
@@ -64,15 +95,18 @@
             }
         }
 
-        $body = preg_replace('~<p[^>]*><strong>((?:Key (?:Insight|Point|Takeaway|Fact)|Pro Tip|Quick Tip|Important Note|Common Mistake|Warning|Note)s?):?</strong>:?\s*(.*?)</p>~si', '<div class="aside-note"><strong>$1</strong><p>$2</p></div>', $page->bodyHtml) ?? $page->bodyHtml;
+        // A note's words are one paragraph; what runs on into another block is not a note.
+        $block = '(?!</?(?:p|pre|div|section|article|aside|figure|blockquote|details|table|t[dhr]|[uo]l|li|h[1-6])[\s/>])';
+        $body = $odd ? $page->bodyHtml : preg_replace('~<p(?=[\s>])[^>]*><strong>((?:Key (?:Insight|Point|Takeaway|Fact)|Pro Tip|Quick Tip|Important Note|Common Mistake|Warning|Note)s?):?</strong>:?\s*((?:'.$block.'.)*+)</p>~si', '<div class="aside-note"><strong>$1</strong><p>$2</p></div>', $body) ?? $body;
         if ($items !== []) {
-            $strip = fn (string $html): string => (string) preg_replace('/^(\s*(?:<[^>]+>\s*)*)(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '$1', $html);
-            $body = preg_replace_callback('~<h([23])\b([^>]*)>(.*?)</h\1>~s', function (array $h) use ($places, $strip, $typed, $gap): string {
+            $before = '(\s*(?:(?:<[^>]+>|\x02\d+\x03)\s*)*)';
+            $strip = fn (string $html): string => preg_replace('/^'.$before.'(?:\d+(?:\.+\d+)*[.)]|\d+(?:\.+\d+)+)\s+/', '$1', $html) ?? $html;
+            $body = preg_replace_callback('~<h([23])\b([^>]*)>(.*?)</h\1>~s', function (array $h) use ($places, $strip, $typed, $gap, $before): string {
                 $id = preg_match('/\bid="([^"]*)"/', $h[2], $m) === 1 ? html_entity_decode($m[1]) : '';
                 $number = $h[1] === '2' ? ($places[$id][0] ?? null) : null;
                 $words = $strip($h[3]);
                 if ($typed && $number !== null && $words === $h[3]) {
-                    $words = (string) preg_replace('/^(\s*(?:<[^>]+>\s*)*)\d{1,2}'.$gap.'/', '$1', $words);
+                    $words = preg_replace('/^'.$before.'\d{1,2}'.$gap.'/', '$1', $words) ?? $words;
                 }
 
                 return $number === null
@@ -81,7 +115,7 @@
             }, $body) ?? $body;
         }
         // The article's own main headings are cut to fit, as titles are (partials/cut.blade.php).
-        $body = preg_replace_callback('~<h2\b([^>]*\bid="([^"]*)"[^>]*)>~', function (array $h) use ($places): string {
+        $body = $odd ? $body : preg_replace_callback('~<h2\b([^>]*\bid="([^"]*)"[^>]*)>~', function (array $h) use ($places): string {
             $name = $places[html_entity_decode($h[2])][1] ?? null;
             if ($name === null || preg_match('/\b(?:class|style)=/', $h[1]) === 1) {
                 return $h[0];
@@ -94,6 +128,9 @@
         if (count($jumps) > 2 && preg_match('~<h2\b~', $body, $m, PREG_OFFSET_CAPTURE) === 1) {
             $opening = substr($body, 0, $m[0][1]);
             $body = substr($body, $m[0][1]);
+        }
+        if (! $odd) {
+            [$opening, $body] = array_map(fn (string $part): string => preg_replace_callback('~\x02(\d+)\x03~', fn (array $m): string => $aside[(int) $m[1]], $part) ?? $part, [$opening, $body]);
         }
         $striped = ($themeSettings['show_parts'] ?? true) && count($heads) > 2;
         $pictured = $page->lead !== null && $page->leadIsFeatured;

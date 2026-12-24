@@ -6,7 +6,7 @@ Last updated: 24/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.3.0 is the newest release and waits to be installed there.
+- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.3.1 is the newest release and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 
 ## Open issues
@@ -15,7 +15,6 @@ Last updated: 24/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#12](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/12) | Restyling an article must leave unusual markup exactly as it came | 0.3.1, built, waits for its release |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
@@ -65,7 +64,7 @@ The ad places now live in the main demo, `Demo/ingeuary/ingenuary-livery.html`: 
 - **Tiles that stand in for a story are the kind of place that fits.** Two more are in the demo to try: a tile on category pages (C), and a tile beside *Read next* at the end of an article (I).
 - Still to decide: the tiles on category pages and beside Read next (C there, I), the band after the lead story on category pages (B), inside the article (D, Ad Placr's), after the article (F), and the bar stuck to the foot of phones (H).
 
-### 0.3.1: unusual markup left alone (built 24/12/2026, not released)
+### 0.3.1: unusual markup left alone (released 24/12/2026)
 
 - #12: Vervain's guard around everything Livery reads and restyles in an article. An article with anything oddly written in it is shown as Teme gave it, and is not drawn as a list, so its contents match its headings.
 - Compared on all 6,636 published articles on balafama, before and after: every one comes out byte for byte the same.

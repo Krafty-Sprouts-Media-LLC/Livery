@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 - not released yet
+## 0.6.0 - 24/12/2026
 
 - A long web address written out in an article no longer makes the page scroll sideways on phones and tablets.
 - Livery speaks Spanish, German, Brazilian Portuguese, Italian and French. A page in one of them has all of Livery's words in that language, and the footer's three headings too, unless you wrote your own.

@@ -26,7 +26,7 @@ Regions, under **Content › Regions**: *Tiles among the front page's stories*, 
 
 ## After an update
 
-Open **Tools › Page cache** and choose **Clear the page cache**, then look at the front page in a private window. Teme may otherwise serve pages it saved before the update, which look broken until they expire, up to an hour later.
+Open **Tools › Page cache** and choose **Clear the page cache**, then look at the front page in a private window. Teme may otherwise serve pages it saved before the update, which look broken until they expire, up to an hour later. If a page still looks broken after clearing, it puts itself right within that hour.
 
 ## Ads
 

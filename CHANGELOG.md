@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.0 - not released yet
+## 0.7.0 - 25/12/2026
 
 - New page numbers under every listing, search and long comment threads: slanted plates in the middle of the page, the one you are on taller and in orange, with Previous and Next at the ends. On a phone they stay on one line.
 - Readers who ask their device for less motion no longer see any colours fade.

@@ -67,7 +67,7 @@ And from `balafama/`: `php artisan teme:theme:check livery`.
 | `tiles` | The front page's own tiles: their place, no holes, the diagrams moving and back, no script |
 | `walls` | No holes, for 1 to 24 stories, with and without the row of tiles |
 | `languages` | Pages in German and French, with no word left in English; the sweep measures how they fit |
-| `parity` | The theme against the demo, 55 parts at three widths |
+| `parity` | The theme against the demo, 58 parts at three widths |
 
 They need Chrome and balafama's database. The preview they start is read-only, wears Livery in its own memory only, and stops when they end. Run them one at a time: this computer runs short of memory. A page that takes minutes means the computer is busy, not that the theme is broken.
 

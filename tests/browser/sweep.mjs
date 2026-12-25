@@ -85,8 +85,8 @@ function look() {
         const e = node.parentElement;
         const skip = 'script, style, .sr-only, .teme-sr-only, .teme-skip-link, .teme-hp, svg, [disabled]';
         if (!node.data.trim() || e.closest(skip) || !shows(e)) continue;
-        // The part being read has its ground on a ::before.
-        const here = e.closest('.here a');
+        // The part being read, and the plates of the page numbers, have their ground on a ::before.
+        const here = e.closest('.here a, .pagination :is(a, [aria-current])');
         const ground = here ? colour(getComputedStyle(here, '::before').backgroundColor) : behind(e);
         const [a, b] = [light(colour(getComputedStyle(e).color)), light(ground)].sort((x, y) => y - x);
         const contrast = (a + 0.05) / (b + 0.05);

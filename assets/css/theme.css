@@ -1104,28 +1104,126 @@
         grid-template-columns: minmax(0, 1fr) auto;
         gap: 12px;
     }
+    .pagination {
+        container: pages / inline-size;
+        padding-block: 12px;
+    }
     .pagination ol {
         display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
+        justify-content: center;
+        gap: 5px;
     }
-    .pagination :is(a, span:not(.sr-only)) {
-        display: inline-flex;
+    /* a plate leans as the tiles do; its words stand upright */
+    .pagination :is(a, [aria-current]) {
+        --face: var(--soft);
+        --rise: 0px;
+        position: relative;
+        isolation: isolate;
+        display: flex;
         align-items: center;
         justify-content: center;
-        min-width: 48px;
-        min-height: 48px;
-        padding: 0 16px;
-        background: var(--soft);
-        font-weight: 600;
+        gap: 12px;
+        min-width: 60px;
+        height: 58px;
+        padding: 0 10px;
+        font-weight: 650;
+        font-size: 1.125rem;
+        font-stretch: 100%;
+        font-variant-numeric: tabular-nums;
         text-decoration: none;
+        transition: color 0.18s;
+    }
+    .pagination :is(a, [aria-current])::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: calc(var(--rise) * -1) 0;
+        background: var(--face);
+        transform: skewX(var(--lean));
+        transition: background 0.18s;
     }
     .pagination a:hover {
-        background: var(--line);
+        --face: var(--ink);
+        color: var(--paper);
     }
     .pagination [aria-current] {
-        background: var(--ink) !important;
+        --face: #fa8233;
+        --rise: 9px;
+        color: var(--black);
+        font-weight: 800;
+        font-size: 1.375rem;
+    }
+    .pagination .end a {
+        --face: var(--ink);
+        padding: 0 26px;
         color: var(--paper);
+        font-weight: 750;
+        font-size: 1.0625rem;
+        font-stretch: 108%;
+    }
+    .pagination .end a:hover {
+        --face: #fa8233;
+        color: var(--black);
+    }
+    .pagination .end svg {
+        width: 24px;
+        height: 24px;
+        stroke-width: 2.6;
+    }
+    .pagination .gap {
+        min-width: 30px;
+        align-self: center;
+        color: var(--muted);
+        text-align: center;
+        font-weight: 650;
+        font-size: 1.125rem;
+    }
+    .pagination .plate-short {
+        display: none;
+    }
+    @container pages (max-width: 940px) {
+        .pagination .plate-wide {
+            display: none;
+        }
+        .pagination .plate-short {
+            display: block;
+        }
+    }
+    @container pages (max-width: 700px) {
+        .pagination ol {
+            gap: 4px;
+        }
+        .pagination :is(a, [aria-current]) {
+            min-width: 46px;
+            height: 52px;
+            padding: 0 6px;
+        }
+        .pagination .end a {
+            width: 50px;
+            padding: 0;
+        }
+        .pagination .end span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+        .pagination .gap {
+            min-width: 20px;
+        }
+    }
+    @container pages (max-width: 330px) {
+        .pagination :is(a, [aria-current]) {
+            min-width: 40px;
+            padding: 0 3px;
+        }
+        .pagination .end a {
+            width: 42px;
+        }
+        .pagination .gap {
+            min-width: 14px;
+        }
     }
 
     /* ==========================================================================
@@ -2171,7 +2269,9 @@
         animation-duration: 0.24s;
     }
     @media (prefers-reduced-motion: reduce) {
-        * {
+        *,
+        *::before,
+        *::after {
             transition: none !important;
         }
         ::view-transition-group(*),

@@ -2,11 +2,11 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 24/12/2026.
+Last updated: 25/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.2.0, installed from this repository. 0.6.0 is the newest release and waits to be installed there.
+- **Live on ingenuary.com:** version 0.2.1, installed from this repository. 0.6.0 is the newest release and waits to be installed there.
 - **Not set up there yet:** no menus are chosen, and no category has a paint of its own.
 
 ## Open issues
@@ -15,6 +15,7 @@ Last updated: 24/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
+| [#16](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/16) | Page numbers: plain, off to the left, two lines on a phone | 0.7.0, built, waits for its release |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
@@ -91,6 +92,10 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - [#15](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/15): a long web address no longer widens the page. Found by reading ingenuary.com's own pages at three sizes; nothing else was wrong there.
 - [#14](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/14): Livery's own words in the five languages, the footer's headings and the labels of notes. German and French were checked on every kind of page. The translations were written with Livery and no native speaker has read them.
 - The articles, menus and categories in each language are the site's own work, in Teme.
+
+### 0.7.0: the page numbers (built 25/12/2026, not released)
+
+- [#16](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/16): slanted plates in the middle. Four designs were drawn in `Demo/ingeuary/ingenuary-livery-pages.html`; the owner chose A, the plates (25/12/2026). They are in the main demo too, under the front page and the sections.
 
 ### Next: setting up on ingenuary.com, and what that shows
 

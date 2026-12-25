@@ -51,6 +51,8 @@ try {
             () => null,
         );
         if (up) break;
+        if (readFileSync(logged, 'utf8').includes('Failed to listen'))
+            throw new Error(`Port ${port} is taken, or Windows has reserved it. Set LIVERY_PORT to another.`);
         if (tries > 60) throw new Error('The preview did not start. See tests/browser/.saved/preview.log.');
         await new Promise((done) => setTimeout(done, 500));
     }

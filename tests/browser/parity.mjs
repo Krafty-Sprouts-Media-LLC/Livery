@@ -168,6 +168,24 @@ const PARTS = [
         [STORY, '.place-A > span'],
         [...LETTERS, 'color', 'width'],
     ],
+    [
+        'page number',
+        ['front', '.pagination li:not(.end) a'],
+        ['#/', '.pagination li:not(.end) a'],
+        [...LETTERS, ...PADDING, 'color', 'height'],
+    ],
+    [
+        'page number, this one',
+        ['front', '.pagination [aria-current]'],
+        ['#/', '.pagination [aria-current]'],
+        [...LETTERS, 'color', 'height'],
+    ],
+    [
+        'page numbers, Next',
+        ['front', '.pagination [rel=next]'],
+        ['#/', '.pagination [rel=next]'],
+        [...LETTERS, ...PADDING, 'color', 'height'],
+    ],
 ];
 
 /** part, property (or *), width (or *), and why it is not a bug. */

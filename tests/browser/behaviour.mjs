@@ -130,6 +130,44 @@ const lost = await page.evaluate(() =>
 );
 ok("the form keeps what Teme's script needs", lost.length === 0, lost);
 
+// ---- page numbers
+for (const [name, few, most] of [
+    ['front', '1 2 3 …', '1 2 3 …'],
+    ['frontMiddle', '1 … 50 …', '1 … 48 49 50 51 52 …'],
+]) {
+    await page.goto(site + pages[name]);
+    await page.evaluate(() => document.fonts.ready);
+    const bad = [];
+    for (const width of [1920, 1536, 1100, 1000, 900, 760, 700, 600, 390, 360, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        const got = await page.evaluate(() => {
+            const nav = document.querySelector('.pagination').getBoundingClientRect();
+            const all = [...document.querySelectorAll('.pagination li')].filter((e) => e.checkVisibility());
+            const at = all.map((e) => e.getBoundingClientRect());
+            return {
+                lines: new Set(at.map((r) => Math.round(r.top + r.height / 2))).size,
+                off: Math.round((at[0].left + at.at(-1).right - nav.left - nav.right) / 2),
+                over: Math.round(Math.max(nav.left - at[0].left, at.at(-1).right - nav.right)),
+                small: at.filter((r, i) => !all[i].matches('.gap') && (r.width < 40 || r.height < 44)).length,
+                says: all
+                    .filter((e) => !e.matches('.end'))
+                    .map((e) => e.textContent.replace(/\D*(\d+|…)\D*/, '$1'))
+                    .join(' '),
+            };
+        });
+        if (
+            got.lines !== 1 ||
+            Math.abs(got.off) > 1 ||
+            got.over > 0 ||
+            got.small ||
+            !got.says.startsWith(width <= 1000 ? few : most)
+        )
+            bad.push([width, got]);
+    }
+    ok(`${name}: the page numbers are on one line, in the middle, at eleven widths`, bad.length === 0, bad);
+}
+await page.goto(site + pages.article);
+
 // ---- a long address in the text
 await page.setViewportSize({ width: 390, height: 844 });
 await page.evaluate(() => {

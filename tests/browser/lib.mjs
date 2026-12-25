@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 export const theme = fileURLToPath(new URL('../../', import.meta.url));
 export const root = resolve(process.env.TEME_ROOT ?? join(theme, '../../..'));
 export const saved = join(theme, 'tests/browser/.saved');
-export const port = Number(process.env.LIVERY_PORT ?? 8230);
+export const port = Number(process.env.LIVERY_PORT ?? 18230);
 export const site = `http://127.0.0.1:${port}`;
 export const demo = pathToFileURL(
     resolve(process.env.LIVERY_DEMO ?? join(theme, '../../Demo/ingeuary/ingenuary-livery.html')),
@@ -19,6 +19,7 @@ export const php = process.env.PHP_BIN ?? (existsSync(herd) ? herd : 'php');
 // Real pages of balafama, and some with made-up ads, tiles or subcategories that preview.php adds.
 export const pages = {
     front: '/',
+    frontMiddle: '/page/50/',
     tag: '/tag/stroke/',
     category: '/category/news/',
     article: '/prostatitis/',

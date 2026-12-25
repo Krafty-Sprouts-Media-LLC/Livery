@@ -6,7 +6,7 @@ Last updated: 25/12/2026.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.2.1, installed from this repository. 0.7.0 is the newest release and waits to be installed there.
+- **Live on ingenuary.com:** version 0.6.0, installed from this repository. 0.7.0 is the newest release and waits to be installed there.
 - **Not set up there yet:** only the header menu is chosen, and no category has a paint of its own.
 
 ## Open issues

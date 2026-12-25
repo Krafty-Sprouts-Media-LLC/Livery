@@ -11,6 +11,7 @@ What Livery needed from Teme and didn't find, and what it does until that change
 | [teme#1218](https://github.com/temecms/teme/issues/1218) | A theme in a folder can't load its own PHP | Works lists and walls out in Blade | `views/templates/single.blade.php`, `views/partials/wall.blade.php` |
 | [teme#1312](https://github.com/temecms/teme/issues/1312) | A menu link has no short description | Reads it from the label, after a bar: `Inquiral \| Films, shows and games` | `views/partials/network.blade.php`, `columns.blade.php` |
 | [teme#1409](https://github.com/temecms/teme/issues/1409) | A theme's card can't ask for a story | Asks for the story's title and address as text | `views/cards/own/`, `views/partials/story-link.blade.php` |
+| [teme#1444](https://github.com/temecms/teme/issues/1444) | After an update, saved pages can still ask for the old stylesheet, which is gone | The README says to clear the page cache after each update | |
 
 ## Good to know
 

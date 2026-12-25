@@ -24,6 +24,10 @@ Languages: English, Spanish, German, Brazilian Portuguese, Italian and French. E
 
 Regions, under **Content › Regions**: *Tiles among the front page's stories*, up to four of Livery's own cards, found in Add card: **Big number**, **Quick answer** and **Moving diagram**; *Front page, under the wall*; *After the article*; and *Footer, such as a newsletter*.
 
+## After an update
+
+Open **Tools › Page cache** and choose **Clear the page cache**, then look at the front page in a private window. Teme may otherwise serve pages it saved before the update, which look broken until they expire, up to an hour later.
+
 ## Ads
 
 Four regions under **Content › Regions**, *Ad placements*, take an ad from any network. Each shows only while it holds something.

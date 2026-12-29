@@ -2,7 +2,7 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 25/12/2026.
+Last updated: 29/12/2026.
 
 ## Where it stands
 
@@ -15,6 +15,7 @@ Last updated: 25/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
+| [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story, social links | Next to build |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 
@@ -102,9 +103,9 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - Read the site on a phone and a computer, light and dark, and file what is wrong.
 - Fix what that finds.
 
-### When Teme allows it: photo colours
+### Photo colours: Teme allows it since 24/12/2026 ([#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17))
 
-When Teme gives a template a picture's colour (teme#1215), mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know. Until then this step waits.
+Teme now gives a template a picture's colour (teme#1215). Mix each story's paint from its photo in `views/partials/paint.blade.php`, keeping the category paint for a picture whose colour Teme doesn't know.
 
 ### Later, as projects of their own
 

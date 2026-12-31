@@ -30,12 +30,13 @@ A magazine theme for Teme (`krafty-sprouts/livery`, code `livery`), live on inge
 2. **Only what Teme gives a theme:** the view data and the `<x-teme::…>` components in `docs/reference/theme.md`. Never Teme's own `App\` classes. The one exception is `tests/browser/preview.php`, which never ships.
 3. **No Tailwind, no Alpine, no libraries, no inline scripts.** The page works with no script; the script only adds to it.
 4. **Nothing marks up the writing.** Lists, notes and the contents are read from the article as it is written.
-5. **Ads belong to no network.** The places are regions. Never put a network's name or code in the theme.
-6. **Menus and categories are the owner's.** Livery draws the menus it is given and changes neither.
-7. **Invent no words for the site:** no slogans, no made-up counts or claims.
-8. **Every printed word goes through `__()`,** in plain English.
-9. **A bug goes on this repository's issues before it is fixed.** A gap in Teme goes on temecms/teme and into `FINDINGS.md`, and is never worked around in silence.
-10. **Never run Teme's tests on balafama.** They empty its database.
+5. **Picking a design is not approval to build it.** Say what would be built, and wait for the owner's clear yes.
+6. **Ads belong to no network.** The places are regions. Never put a network's name or code in the theme.
+7. **Menus and categories are the owner's.** Livery draws the menus it is given and changes neither.
+8. **Invent no words for the site:** no slogans, no made-up counts or claims.
+9. **Every printed word goes through `__()`,** in plain English.
+10. **A bug goes on this repository's issues before it is fixed.** A gap in Teme goes on temecms/teme and into `FINDINGS.md`, and is never worked around in silence.
+11. **Never run Teme's tests on balafama.** They empty its database.
 
 ## Change something
 
@@ -67,7 +68,7 @@ And from `balafama/`: `php artisan teme:theme:check livery`.
 | `tiles` | The front page's own tiles: their place, no holes, the diagrams moving and back, no script |
 | `walls` | No holes, for 1 to 24 stories, with and without the row of tiles |
 | `languages` | Pages in German and French, with no word left in English; the sweep measures how they fit |
-| `parity` | The theme against the demo, 58 parts at three widths |
+| `parity` | The theme against the demo, 60 parts at three widths |
 
 They need Chrome and balafama's database. The preview they start is read-only, wears Livery in its own memory only, and stops when they end. Run them one at a time: this computer runs short of memory. A page that takes minutes means the computer is busy, not that the theme is broken.
 

@@ -2,7 +2,7 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 29/12/2026.
+Last updated: 31/12/2026.
 
 ## Where it stands
 
@@ -15,6 +15,7 @@ Last updated: 29/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
+| [#18](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/18) | A photo's credit stands far from its photo | 0.7.1, built, waits for its release |
 | [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story, social links | Next to build |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
@@ -96,6 +97,10 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 ### 0.7.0: the page numbers (released 25/12/2026)
 
 - [#16](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/16): slanted plates in the middle. Four designs were drawn in `Demo/ingeuary/ingenuary-livery-pages.html`; the owner chose A, the plates (25/12/2026). They are in the main demo too, under the front page and the sections.
+
+### 0.7.1: the photo's credit (built 31/12/2026, not released)
+
+- [#18](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/18): five placements were drawn in `Demo/ingeuary/ingenuary-livery-credit.html`. The owner chose A, the photo's corner, for a credit alone, and B, right under the photo, when it is long. "Long" is any caption, or a credit over 60 letters. The main demo has both: the submarine story and the Toyota list.
 
 ### Next: setting up on ingenuary.com, and what that shows
 

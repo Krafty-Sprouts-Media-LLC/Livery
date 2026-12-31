@@ -8,6 +8,7 @@ const LETTERS = ['fontFamily', 'fontSize', 'fontWeight', 'fontStretch', 'lineHei
 const PADDING = ['paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft'];
 const COLOUR = ['color', 'backgroundColor'];
 
+// A photo's caption wears its story's paint on a phone, so its colours are left out.
 // The big number grows with its tile, so its size is left out.
 // name, [theme page, selector], [demo page, selector], what is compared. `cut` letters both titles alike first, since each
 // is fitted to its own length.
@@ -55,7 +56,7 @@ const PARTS = [
     ],
     ['stripe, more in', ['article', '.back'], [STORY, '.back'], LETTERS],
     ['road', ['article', '.road'], [STORY, '.road'], [...PADDING, 'backgroundColor']],
-    ['text', ['article', '.text p'], [STORY, '.text p'], [...LETTERS, 'color', 'maxWidth']],
+    ['text', ['article', '.text > p'], [STORY, '.text p'], [...LETTERS, 'color', 'maxWidth']],
     ['heading', ['article', '.text > h2'], [STORY, '.text section > h2'], [...LETTERS, 'color'], 'mid'],
     ['long heading', ['article', '.text > h2'], [STORY, '.text section > h2'], [...LETTERS, 'color'], 'long'],
     ['list number', ['list', '.no'], [LIST, '.no'], LETTERS, 'mid'],
@@ -186,6 +187,13 @@ const PARTS = [
         ['#/', '.pagination [rel=next]'],
         [...LETTERS, ...PADDING, 'color', 'height'],
     ],
+    [
+        'photo credit',
+        ['credit', '.photo-credit'],
+        [STORY, '.photo-credit'],
+        [...LETTERS, ...PADDING, 'color', 'height'],
+    ],
+    ['photo caption', ['caption', '.photo-words'], [LIST, '.photo-words'], [...LETTERS, ...PADDING]],
 ];
 
 /** part, property (or *), width (or *), and why it is not a bug. */

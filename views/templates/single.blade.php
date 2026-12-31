@@ -141,13 +141,16 @@
         }
         $striped = ($themeSettings['show_parts'] ?? true) && count($heads) > 2;
         $pictured = $page->lead !== null && $page->leadIsFeatured;
+        // The photo's words: a credit alone fits in its corner; a caption, or a credit too long for that, goes under it.
+        [$caption, $credit] = $pictured ? [trim($page->lead->caption ?? ''), trim($page->lead->credit ?? '')] : ['', ''];
+        $under = $caption !== '' || mb_strlen($credit) > 60;
     @endphp
     <article class="post coat" style="@include('theme::partials.paint', ['kicker' => $page->kicker])">
         @php(ob_start())
         @if ($pictured)<x-teme::image :id="$page->lead->id" context="feature" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@endif
         @php($picture = trim((string) ob_get_clean()))
         @php($ratio = preg_match('/\bwidth="(\d+)"/', $picture, $w) === 1 && preg_match('/\bheight="(\d+)"/', $picture, $h) === 1 && (int) $h[1] > 0 ? round($w[1] / $h[1], 3) : 1.5)
-        <header class="hood{{ $picture === '' ? ' bare' : '' }}" style="--ratio:{{ $ratio }}">
+        <header class="hood{{ $picture === '' ? ' bare' : ($under ? ' told' : '') }}" style="--ratio:{{ $ratio }}">
             <div class="panel">
                 @if ($page->kicker !== null)
                     <p class="crumb"><a href="{{ $page->kicker->url }}">{{ $page->kicker->name }}</a></p>
@@ -172,7 +175,10 @@
                 </div>
             </div>
             @if ($picture !== '')
-                <figure>{!! $picture !!}</figure>
+                <figure>{!! $picture !!}@if ($credit !== '' && ! $under)<figcaption class="photo-credit">{{ $credit }}</figcaption>@endif</figure>
+                @if ($under)
+                    <p class="photo-words">{{ trim($caption.' '.$credit) }}</p>
+                @endif
             @endif
         </header>
         @php($beside = false)
@@ -196,9 +202,6 @@
                 </details>
             @endif
             <div class="road">
-                @if ($pictured && (($page->lead->caption ?? '') !== '' || ($page->lead->credit ?? '') !== ''))
-                    <p class="caption">{{ trim(($page->lead->caption ?? '').' '.($page->lead->credit ?? '')) }}</p>
-                @endif
                 @include('theme::partials.field-list', ['fields' => $page->shownFields('before')])
                 <div class="text" id="story">
                     @if (count($jumps) > 2)

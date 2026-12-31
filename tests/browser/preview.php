@@ -43,6 +43,13 @@ $app->booted(function ($app): void {
         $new = $_GET['topics'] === 'up' ? ['parent' => $t('Vehicles')] : ['children' => array_map($t, ['Aircraft', 'Bikes', 'Cars', 'Trains', 'Trucks', 'Watercraft'])];
         $view->with('page', $copy($page, ['subject' => $copy($page->subject, $new)]));
     });
+    // Made-up words for an article's photo, asked for with ?photo=credit or ?photo=caption.
+    Illuminate\Support\Facades\View::composer('theme::templates.single', function ($view): void {
+        if (! isset($_GET['photo'])) { return; }
+        $copy = function (object $o, array $new): object { $v = array_merge((fn () => get_object_vars($this))->call($o), $new); $r = new ReflectionClass($o); return $r->newInstanceArgs(array_map(fn ($p) => $v[$p->getName()], $r->getConstructor()->getParameters())); };
+        $page = $view->getData()['page'];
+        $view->with('page', $copy($page, ['lead' => $copy($page->lead, ['credit' => 'Photo by Photographer’s Name', 'caption' => $_GET['photo'] === 'caption' ? 'A plug-in hybrid SUV parked in a covered garage. Heavier models often do better in crash tests than their size suggests.' : null])]));
+    });
     // Made-up ads in the four places, on a page asked for with ?ads; ?ads=wall fills that one alone. In memory only.
     Illuminate\Support\Facades\View::creator('theme::*', function () use ($app): void {
         if (! isset($_GET['ads'])) { return; }

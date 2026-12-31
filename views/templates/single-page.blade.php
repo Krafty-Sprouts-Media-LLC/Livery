@@ -13,7 +13,7 @@
         </header>
         <div class="road page-road">
             @if ($page->lead !== null && $page->leadIsFeatured)
-                <figure class="page-picture"><x-teme::image :id="$page->lead->id" context="wide" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" /></figure>
+                <figure class="page-picture"><x-teme::image :id="$page->lead->id" context="wide" :priority="true" :alt="$page->lead->alt" :decorative="$page->lead->decorative" />@if (($words = trim(($page->lead->caption ?? '').' '.($page->lead->credit ?? ''))) !== '')<figcaption>{{ $words }}</figcaption>@endif</figure>
             @endif
             @include('theme::partials.field-list', ['fields' => $page->shownFields('before')])
             <div class="text">{!! $page->bodyHtml !!}</div>

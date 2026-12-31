@@ -130,6 +130,32 @@ const lost = await page.evaluate(() =>
 );
 ok("the form keeps what Teme's script needs", lost.length === 0, lost);
 
+// ---- the photo's words
+for (const [name, words, where] of [
+    ['credit', '.photo-credit', 'in its corner'],
+    ['caption', '.photo-words', 'right under it'],
+]) {
+    await page.goto(site + pages[name]);
+    const bad = [];
+    for (const width of [1920, 1536, 1081, 821, 390, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        const [photo, said] = [await box(page, '.hood figure'), await box(page, words)];
+        const good =
+            photo &&
+            said &&
+            said.right <= width + 1 &&
+            (name === 'credit'
+                ? Math.abs(said.bottom - photo.bottom) < 1 &&
+                  Math.abs(said.right - photo.right) < 1 &&
+                  said.left > photo.left
+                : Math.abs(said.top - photo.bottom) < 1 && Math.abs(said.left - photo.left) < 1);
+        if (!good || !(await noSideScroll(page))) bad.push([width, photo, said]);
+    }
+    ok(`the photo's ${name} stands ${where}, at six widths`, bad.length === 0, bad);
+    ok(`and nowhere else`, (await page.locator('.photo-credit, .photo-words').count()) === 1);
+}
+await page.goto(site + pages.article);
+
 // ---- page numbers
 for (const [name, few, most] of [
     ['front', '1 2 3 …', '1 2 3 …'],
@@ -194,7 +220,7 @@ await at(390);
 await page.goto(site + pages.list);
 ok(
     'article text is 20px',
-    (await page.evaluate(() => getComputedStyle(document.querySelector('.text p')).fontSize)) === '20px',
+    (await page.evaluate(() => getComputedStyle(document.querySelector('.text > p')).fontSize)) === '20px',
 );
 await page.evaluate(() => scrollTo(0, 2000));
 await page.click('.now summary');

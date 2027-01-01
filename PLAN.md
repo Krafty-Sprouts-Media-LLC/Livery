@@ -2,11 +2,11 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 31/12/2026.
+Last updated: 01/01/2027.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.6.0, installed from this repository. 0.7.0 is the newest release and waits to be installed there.
+- **Live on ingenuary.com:** version 0.6.0, installed from this repository. 0.7.1 is the newest release and waits to be installed there.
 - **Not set up there yet:** only the header menu is chosen, and no category has a paint of its own.
 
 ## Open issues
@@ -15,7 +15,6 @@ Last updated: 31/12/2026.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#18](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/18) | A photo's credit stands far from its photo | 0.7.1, built, waits for its release |
 | [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story, social links | Next to build |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
@@ -98,7 +97,7 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 
 - [#16](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/16): slanted plates in the middle. Four designs were drawn in `Demo/ingeuary/ingenuary-livery-pages.html`; the owner chose A, the plates (25/12/2026). They are in the main demo too, under the front page and the sections.
 
-### 0.7.1: the photo's credit (built 31/12/2026, not released)
+### 0.7.1: the photo's credit (released 01/01/2027)
 
 - [#18](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/18): five placements were drawn in `Demo/ingeuary/ingenuary-livery-credit.html`. The owner chose A, the photo's corner, for a credit alone, and B, right under the photo, when it is long. "Long" is any caption, or a credit over 60 letters. The main demo has both: the submarine story and the Toyota list.
 

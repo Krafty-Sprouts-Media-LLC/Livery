@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.1 - not released yet
+## 0.7.1 - 01/01/2027
 
 - An article's photo credit stands with its photo: a credit alone on a small plate in the photo's corner, and a caption, or a very long credit, right under the photo. It used to be the first line of the text.
 - On pages such as About, the picture's caption and credit show under it. They weren't shown before.

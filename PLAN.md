@@ -6,7 +6,7 @@ Last updated: 02/01/2027.
 
 ## Where it stands
 
-- **Live on ingenuary.com:** version 0.6.0, installed from this repository. 0.7.1 is the newest release and waits to be installed there.
+- **Live on ingenuary.com:** version 0.6.0, installed from this repository. 0.8.0 is the newest release and waits to be installed there.
 - **Not set up there yet:** only the header menu is chosen, and no category has a paint of its own.
 
 ## Open issues
@@ -15,8 +15,6 @@ Last updated: 02/01/2027.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#19](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/19) | Follow icons from Settings › General | 0.8.0, built |
-| [#20](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/20) | Author box and author page: picture, role, coverage and links | 0.8.0, built: the owner chose A, the small header, and E, the picture beside the name, from `Demo/ingeuary/ingenuary-livery-author.html` |
 | [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story | Next to build |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
@@ -102,6 +100,16 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 ### 0.7.1: the photo's credit (released 01/01/2027)
 
 - [#18](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/18): five placements were drawn in `Demo/ingeuary/ingenuary-livery-credit.html`. The owner chose A, the photo's corner, for a credit alone, and B, right under the photo, when it is long. "Long" is any caption, or a credit over 60 letters. The main demo has both: the submarine story and the Toyota list.
+
+### 0.8.0: follow icons from Settings, and the authors (released 02/01/2027)
+
+- [#19](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/19): the follow icons are the social links from Settings › General, unless a menu is chosen for them.
+- [#20](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/20): an author's picture, role, coverage and links, under articles and on their own page. Designs were drawn in `Demo/ingeuary/ingenuary-livery-author.html`; the owner chose A, a small version of the article's header, and E, the picture beside the name.
+- Still to look at: a real writer's page on ingenuary.com.
+
+### Before Teme 6: the plugin kit's second version
+
+Teme's own check warns that Livery names the kit's first version and will stop at Teme 6. Read what changed in kit 2 and name it, begin the page's own ids with `livery-`, and take out the workarounds for the gaps Teme has closed since 29/12/2026 (`FINDINGS.md`).
 
 ### Next: setting up on ingenuary.com, and what that shows
 

@@ -90,7 +90,59 @@ ok(
 );
 ok('and in the phone’s menu too', (await has('.all .follow-us a')) === 3);
 
+// ---- authors
+const said = (selector) =>
+    page.evaluate(
+        (q) =>
+            [...document.querySelectorAll(q)].map((e) => ({
+                picture: e.querySelector('.author-face img') !== null,
+                letters: e.querySelector('.letters')?.textContent ?? '',
+                role: e.querySelector('.author-role')?.textContent ?? '',
+                covers: e.querySelector('.author-covers')?.textContent ?? '',
+                links: [...e.querySelectorAll('.author-links a')].map((a) => a.textContent.trim()).join(', '),
+                bio: e.querySelector('.author-bio') !== null,
+            })),
+        selector,
+    );
+const everything = {
+    picture: true,
+    letters: '',
+    role: 'Senior writer',
+    covers: 'Covers: Cars, ships and how machines work',
+    links: 'X, LinkedIn, My own site',
+    bio: true,
+};
+const onlyBio = { picture: false, letters: 'SA', role: '', covers: '', links: '', bio: true };
+for (const [name, selector, due] of [
+    ['authors', '.author-box', [everything, onlyBio]],
+    ['authorPage', '.author-head', [everything]],
+    ['authorPageBio', '.author-head', [onlyBio]],
+]) {
+    await page.goto(site + pages[name]);
+    const got = await said(selector);
+    ok(
+        `${name}: what each author filled in, and nothing else`,
+        JSON.stringify(got) === JSON.stringify(due),
+        got,
+    );
+    const bad = [];
+    for (const width of [1920, 1536, 1081, 821, 600, 390, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        const spills = await page.evaluate(
+            (q) =>
+                [...document.querySelectorAll(`${q} :is(h1, h2, p, a)`)].filter((e) => {
+                    const [a, b] = [e.getBoundingClientRect(), e.closest(q).getBoundingClientRect()];
+                    return a.right > b.right + 1 || a.left < b.left - 1 || a.bottom > b.bottom + 1;
+                }).length,
+            selector,
+        );
+        if (spills || !(await noSideScroll(page))) bad.push([width, spills]);
+    }
+    ok(`${name}: the words keep inside at seven widths`, bad.length === 0, bad);
+}
+
 // ---- subcategories
+await at(1536, 800);
 await page.goto(site + pages.topics);
 ok(
     'subcategories as buttons, All marked',

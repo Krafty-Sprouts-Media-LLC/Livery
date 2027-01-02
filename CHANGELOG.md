@@ -3,6 +3,9 @@
 ## 0.8.0 - not released yet
 
 - The follow icons show the social links from Settings › General, with no menu needed. A menu chosen in the Follow icons place is still used first. On a Teme older than 3.1, only the menu works.
+- The box about an author, under each article, is a small version of the article's header: their picture, role, bio, what they cover and their links, as they filled them in under *On your author page*. An author with no picture gets their initials, and anything left empty isn't shown.
+- An author's own page shows their picture and what they cover too, and their links as icons. The picture is beside their name.
+- On a Teme older than 5.0, the box has the picture and the bio only.
 
 ## 0.7.1 - 01/01/2027
 

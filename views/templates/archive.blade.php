@@ -2,18 +2,22 @@
 @extends('theme::layouts.base')
 
 @section('main')
+    @if ($page->subject?->kind === 'author')
+    {{-- The initials stand on a paint of the author's own, always the same one, from their address. --}}
+    <header class="head author-head coat" style="@include('theme::partials.paint', ['kicker' => $page->subject])">
+        @include('theme::partials.author-face', ['name' => $page->subject->title, 'picture' => $page->subject->picture ?? null])
+        <div>
+            <h1 @include('theme::partials.cut', ['title' => $page->subject->title])>{{ $page->subject->title }}</h1>
+            @include('theme::partials.author-words', ['role' => $page->subject->role ?? null, 'bio' => $page->subject->description ?? null, 'coverage' => $page->subject->coverage ?? null, 'links' => $page->subject->links ?? []])
+        </div>
+    </header>
+    @else
     <header class="head">
         <h1 @include('theme::partials.cut', ['title' => $page->heading ?? $page->subject?->title ?? ''])>{{ $page->heading ?? $page->subject?->title }}</h1>
-        @if (($page->subject?->role ?? '') !== '')
-            <p>{{ $page->subject->role }}</p>
-        @endif
         @if ($page->introHtml !== null)
             <div class="intro">{!! $page->introHtml !!}</div>
         @elseif (($page->subject?->description ?? '') !== '')
             <p>{{ $page->subject->description }}</p>
-        @endif
-        @if (($page->subject?->links ?? []) !== [])
-            <ul class="topics">@foreach ($page->subject->links as $link)<li><a href="{{ $link->url }}" rel="me noopener">{{ $link->label }}</a></li>@endforeach</ul>
         @endif
         {{-- A category's subcategories, or the way back up from one of them. --}}
         @php($up = $page->subject?->parent)
@@ -26,6 +30,7 @@
             </nav>
         @endif
     </header>
+    @endif
     @if ($page->items === [])
         <div class="band"><p>{{ __('Nothing here yet.') }}</p></div>
     @else

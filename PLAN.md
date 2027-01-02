@@ -16,7 +16,7 @@ Last updated: 02/01/2027.
 | Issue | What | Planned for |
 |---|---|---|
 | [#19](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/19) | Follow icons from Settings › General | 0.8.0, built |
-| [#20](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/20) | Author box and author page: picture, role, coverage and links | 0.8.0, designs drawn in `Demo/ingeuary/ingenuary-livery-author.html`, the owner to choose |
+| [#20](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/20) | Author box and author page: picture, role, coverage and links | 0.8.0, built: the owner chose A, the small header, and E, the picture beside the name, from `Demo/ingeuary/ingenuary-livery-author.html` |
 | [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story | Next to build |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |

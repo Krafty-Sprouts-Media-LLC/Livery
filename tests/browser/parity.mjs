@@ -194,6 +194,28 @@ const PARTS = [
         [...LETTERS, ...PADDING, 'color', 'height'],
     ],
     ['photo caption', ['caption', '.photo-words'], [LIST, '.photo-words'], [...LETTERS, ...PADDING]],
+    ['author box', ['authors', '.author-box > div'], [STORY, '.author-box > div'], PADDING],
+    ['author box, picture', ['authors', '.author-face'], [STORY, '.author-box .author-face'], ['width']],
+    ['author box, name', ['authors', '.author-box h2'], [STORY, '.author-box h2'], LETTERS],
+    ['author box, role', ['authors', '.author-role'], [STORY, '.author-role'], LETTERS],
+    ['author box, bio', ['authors', '.author-bio'], [STORY, '.author-bio'], LETTERS],
+    ['author box, covers', ['authors', '.author-covers'], [STORY, '.author-covers'], LETTERS],
+    ['author box, link', ['authors', '.author-links a'], [STORY, '.author-links a'], ['width', 'height']],
+    [
+        'author page, name',
+        ['authorPage', '.author-head h1'],
+        ['#/author', '.author-head h1'],
+        [...LETTERS, 'color'],
+    ],
+    ['author page, role', ['authorPage', '.author-role'], ['#/author', '.author-role'], LETTERS],
+    ['author page, covers', ['authorPage', '.author-covers'], ['#/author', '.author-covers'], LETTERS],
+    ['author page, head', ['authorPage', '.author-head'], ['#/author', '.author-head'], PADDING],
+    [
+        'author page, picture',
+        ['authorPage', '.author-head .author-face'],
+        ['#/author', '.author-head .author-face'],
+        ['width', 'height'],
+    ],
 ];
 
 /** part, property (or *), width (or *), and why it is not a bug. */

@@ -39,6 +39,10 @@ export const pages = {
     credit: '/prostatitis/?photo=credit',
     caption: '/prostatitis/?photo=caption',
     missingAds: '/no-such-page/?ads=1',
+    authors: '/prostatitis/?author=full',
+    authorPage: '/author/deborah/?author=full',
+    authorPageBio: '/author/deborah/?author=bio',
+    authorDe: '/prostatitis/?author=full&words=de',
     // The follow icons from Settings › General, with no menu chosen for them.
     followSettings: '/about/?follow=settings',
     topics: '/tag/stroke/?topics=1',

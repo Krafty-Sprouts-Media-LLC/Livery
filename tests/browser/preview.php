@@ -43,6 +43,33 @@ $app->booted(function ($app): void {
         $new = $_GET['topics'] === 'up' ? ['parent' => $t('Vehicles')] : ['children' => array_map($t, ['Aircraft', 'Bikes', 'Cars', 'Trains', 'Trucks', 'Watercraft'])];
         $view->with('page', $copy($page, ['subject' => $copy($page->subject, $new)]));
     });
+    // Made-up authors, on an article or an author's page asked for with ?author: full has everything filled in, and bio
+    // only a bio. An article asked for with full has both.
+    $author = function (string $which): object {
+        $full = $which === 'full';
+        $link = fn (string $name, ?string $network, string $to) => new App\Domain\Site\ViewModels\ProfileLink($name, $to, $network);
+
+        return (object) [
+            'name' => $full ? 'Author’s Name' : 'Second Author', 'url' => '/author/deborah/',
+            'bio' => 'A few sentences the author wrote about themselves: what they did before, what they like to take apart, and why they write about it.',
+            'picture' => $full ? ['url' => '/themes/livery/brand/icon-512.png', 'alt' => ''] : null,
+            'role' => $full ? 'Senior writer' : null, 'coverage' => $full ? 'Cars, ships and how machines work' : null,
+            'links' => $full ? [$link('X', 'x', 'https://x.com/example'), $link('LinkedIn', 'linkedin', 'https://www.linkedin.com/in/example'), $link('My own site', null, 'https://example.com/')] : [],
+        ];
+    };
+    Illuminate\Support\Facades\View::composer(['theme::templates.single', 'theme::templates.archive'], function ($view) use ($author): void {
+        $which = $_GET['author'] ?? null;
+        if ($which === null) { return; }
+        $page = $view->getData()['page'];
+        $copy = function (object $o, array $new): object { $v = array_merge((fn () => get_object_vars($this))->call($o), $new); $r = new ReflectionClass($o); return $r->newInstanceArgs(array_map(fn ($p) => $v[$p->getName()], $r->getConstructor()->getParameters())); };
+        if ($view->name() === 'theme::templates.single') {
+            $view->with('page', $copy($page, ['authors' => $which === 'full' ? [$author('full'), $author('bio')] : [$author('bio')]]));
+
+            return;
+        }
+        $a = $author($which);
+        $view->with('page', (object) array_merge(get_object_vars($page), ['subject' => (object) ['kind' => 'author', 'title' => $a->name, 'url' => $a->url, 'description' => $a->bio, 'picture' => $a->picture, 'role' => $a->role, 'coverage' => $a->coverage, 'links' => $a->links]]));
+    });
     // Made-up words for an article's photo, asked for with ?photo=credit or ?photo=caption.
     Illuminate\Support\Facades\View::composer('theme::templates.single', function ($view): void {
         if (! isset($_GET['photo'])) { return; }

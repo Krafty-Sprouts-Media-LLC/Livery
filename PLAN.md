@@ -107,9 +107,9 @@ Nothing a reader sees or a site installs changed, so it has no release of its ow
 - [#20](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/20): an author's picture, role, coverage and links, under articles and on their own page. Designs were drawn in `Demo/ingeuary/ingenuary-livery-author.html`; the owner chose A, a small version of the article's header, and E, the picture beside the name.
 - Still to look at: a real writer's page on ingenuary.com.
 
-### Before Teme 6: the plugin kit's second version
+### Not urgent: name developer kit 2 ([#21](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/21))
 
-Teme's own check warns that Livery names the kit's first version and will stop at Teme 6. Read what changed in kit 2 and name it, begin the page's own ids with `livery-`, and take out the workarounds for the gaps Teme has closed since 29/12/2026 (`FINDINGS.md`).
+Teme 5, the newest Teme, brings developer kit 2. Livery names kit 1 in `requires.teme`, which Teme 5 accepts, so nothing is broken. The five changes in kit 2 (Teme's guide `docs/guides/developers/plugins/kit-2.md`) are about plugins, so the line in the manifest is all there is to change. To do with the next version that changes anything else: name both kits, begin the page's own ids with `livery-`, and take out the workarounds for the gaps Teme has closed since 29/12/2026 (`FINDINGS.md`).
 
 ### Next: setting up on ingenuary.com, and what that shows
 

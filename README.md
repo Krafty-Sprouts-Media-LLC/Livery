@@ -17,7 +17,7 @@ It was designed for [Ingenuary](https://ingenuary.com/), a magazine about vehicl
    - **Header**: your sections.
    - **Network line, above the bar**: your sister sites. To add a few words about a site, put them after a bar in its label, as in `Inquiral | Films, shows and games`.
    - **Footer column 1, 2 and 3**: a menu for each column. Small screens show them in the Menu too.
-   - **Follow icons**: links to your social pages and your feed. Each is drawn as its icon.
+   - **Follow icons**: leave it empty to show the social links from **Settings › General**. A menu here is shown instead of them, for other links or another order.
 4. Under **Settings › Design**, give your main categories a paint, under *Paint*. Any other category gets one by itself, and always the same one. The publisher's name on the line above the bar and the three footer headings are there too.
 
 Languages: English, Spanish, German, Brazilian Portuguese, Italian and French. Each page shows Livery's words in its own language.

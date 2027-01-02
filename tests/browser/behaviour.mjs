@@ -69,7 +69,26 @@ ok(
     columns.every((c) => c.split === c.links > 5),
     columns,
 );
-ok('the follow icons', (await has('.foot .follow-us svg')) === 6);
+ok('the follow icons, from their menu', (await has('.foot .follow-us svg')) === 6);
+await page.goto(site + pages.followSettings);
+const follows = await page.evaluate(() =>
+    [...document.querySelectorAll('.foot-follow .follow-us a')].map((a) => [
+        a.textContent.trim(),
+        a.getAttribute('href'),
+        Math.round(a.querySelector('svg').getBoundingClientRect().width),
+    ]),
+);
+ok(
+    'the follow icons, from Settings when they have no menu',
+    JSON.stringify(follows) ===
+        JSON.stringify([
+            ['Facebook', 'https://www.facebook.com/example', 21],
+            ['Pinterest', 'https://www.pinterest.com/example', 21],
+            ['Our forum', 'https://forum.example.com/', 21],
+        ]),
+    follows,
+);
+ok('and in the phone’s menu too', (await has('.all .follow-us a')) === 3);
 
 // ---- subcategories
 await page.goto(site + pages.topics);

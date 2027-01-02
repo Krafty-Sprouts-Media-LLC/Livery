@@ -2,7 +2,7 @@
 
 Where Livery stands, what comes next and in what order, and how each version is made and checked. Change this file whenever the plan changes; the version headings in `CHANGELOG.md` record what was actually done.
 
-Last updated: 01/01/2027.
+Last updated: 02/01/2027.
 
 ## Where it stands
 
@@ -15,7 +15,9 @@ Last updated: 01/01/2027.
 
 | Issue | What | Planned for |
 |---|---|---|
-| [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story, social links | Next to build |
+| [#19](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/19) | Follow icons from Settings › General | 0.8.0, built |
+| [#20](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/20) | Author box and author page: picture, role, coverage and links | 0.8.0, designs drawn in `Demo/ingeuary/ingenuary-livery-author.html`, the owner to choose |
+| [#17](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/17) | Use what Teme 4 gives: photo colours, menu descriptions, picking a story | Next to build |
 | [#8](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/8) | The demo's Latest page, stories grouped by day, isn't in the theme | To decide |
 | [#9](https://github.com/Krafty-Sprouts-Media-LLC/Livery/issues/9) | Small differences: the Share button's icon and words, and what "not found" says | To decide |
 

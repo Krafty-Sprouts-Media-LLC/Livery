@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 - not released yet
+
+- The follow icons show the social links from Settings › General, with no menu needed. A menu chosen in the Follow icons place is still used first. On a Teme older than 3.1, only the menu works.
+
 ## 0.7.1 - 01/01/2027
 
 - An article's photo credit stands with its photo: a credit alone on a small plate in the photo's corner, and a caption, or a very long credit, right under the photo. It used to be the first line of the text.

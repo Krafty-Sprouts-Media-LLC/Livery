@@ -38,7 +38,7 @@ $app->booted(function ($app): void {
     Illuminate\Support\Facades\View::composer('theme::templates.archive', function ($view): void {
         if (! isset($_GET['topics'])) { return; }
         $page = $view->getData()['page'];
-        $copy = function (object $o, array $new): object { $v = array_merge(get_object_vars($o), $new); $r = new ReflectionClass($o); return $r->newInstanceArgs(array_map(fn ($p) => $v[$p->getName()], $r->getConstructor()->getParameters())); };
+        $copy = function (object $o, array $new): object { $v = array_merge((fn () => get_object_vars($this))->call($o), $new); $r = new ReflectionClass($o); return $r->newInstanceArgs(array_map(fn ($p) => $v[$p->getName()], $r->getConstructor()->getParameters())); };
         $t = fn ($n) => new App\Domain\Site\ViewModels\TermLink($n, '/x/', 'category');
         $new = $_GET['topics'] === 'up' ? ['parent' => $t('Vehicles')] : ['children' => array_map($t, ['Aircraft', 'Bikes', 'Cars', 'Trains', 'Trucks', 'Watercraft'])];
         $view->with('page', $copy($page, ['subject' => $copy($page->subject, $new)]));
@@ -92,7 +92,28 @@ $app->booted(function ($app): void {
             'footer-3' => ['label' => '3', 'tree' => [$link('Animal of Things | Animals', 'https://example.com/1'), $link('Homequirer', 'https://example.com/2'), $link('Inquiral', 'https://example.com/3'), $link('The Quirer', 'https://example.com/4'), $link('The Verbalia', 'https://example.com/5'), $link('Bingegy', 'https://example.com/6')]],
             'social' => ['label' => 'Follow icons', 'tree' => [$link('Facebook', 'https://example.com/f', [], 'facebook'), $link('X', 'https://example.com/x', [], 'x'), $link('Instagram', 'https://example.com/i', [], 'instagram'), $link('YouTube', 'https://example.com/y', [], 'youtube'), $link('LinkedIn', 'https://example.com/l', [], 'linkedin'), $link('RSS feed', '/feed/', [], 'rss')]],
         ];
+        if (($_GET['follow'] ?? '') === 'settings') { $slots['social']['tree'] = []; }
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
     });
+    // Made-up social links in Settings › General, and no menu for them, on a page asked for with ?follow=settings.
+    if (($_GET['follow'] ?? '') === 'settings') {
+        $app->when(App\Domain\Site\SocialLinks::class)->needs(Teme\Contracts\Settings\SettingsReader::class)->give(fn () => new class implements Teme\Contracts\Settings\SettingsReader
+        {
+            public function group(string $group): array { return []; }
+
+            public function get(string $group, string $key): mixed
+            {
+                return [['url' => 'https://www.facebook.com/example', 'name' => ''], ['url' => 'https://www.pinterest.com/example', 'name' => ''], ['url' => 'https://forum.example.com/', 'name' => 'Our forum']];
+            }
+
+            public function string(string $group, string $key): string { return ''; }
+
+            public function int(string $group, string $key): int { return 0; }
+
+            public function bool(string $group, string $key): bool { return false; }
+
+            public function stringList(string $group, string $key): array { return []; }
+        });
+    }
 });
 $app->handleRequest(Illuminate\Http\Request::capture());

@@ -39,12 +39,12 @@ Checked against Teme 4.12.2 on 29/12/2026.
 | [teme#1215](https://github.com/temecms/teme/issues/1215) | Every image has its main `colour` | Paints each story by its category |
 | [teme#1312](https://github.com/temecms/teme/issues/1312) | A menu item has a `description` | Reads it from the label, after a bar |
 | [teme#1409](https://github.com/temecms/teme/issues/1409) | A card can ask for a story (`content`) | Asks for its title and address as text |
-| [teme#1345](https://github.com/temecms/teme/issues/1345) | `$site->social`, with each network's icon | Its own menu place and its own drawings |
 | [teme#1218](https://github.com/temecms/teme/issues/1218) | A theme in a folder can load its own PHP | Works lists and walls out in Blade |
 
 ## Settled
 
 - [teme#1217](https://github.com/temecms/teme/issues/1217): an item can no longer be published without a title.
+- [teme#1345](https://github.com/temecms/teme/issues/1345): the follow icons use `$site->social` when no menu is chosen for them (0.8.0).
 
 ## Good to know
 

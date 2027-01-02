@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.8.0 - not released yet
+## 0.8.0 - 02/01/2027
 
 - The follow icons show the social links from Settings › General, with no menu needed. A menu chosen in the Follow icons place is still used first. On a Teme older than 3.1, only the menu works.
 - The box about an author, under each article, is a small version of the article's header: their picture, role, bio, what they cover and their links, as they filled them in under *On your author page*. An author with no picture gets their initials, and anything left empty isn't shown.
